@@ -137,7 +137,7 @@
 
   /* ---------- State ---------- */
   const state = {
-    nama: "", sekolah: "", npsn: "", jalur: "", setuju: false,
+    nama: "", sekolah: "", npsn: "", jalur: "", setuju: false, izinBk: false,
     syarat: [], bukti: [], pesertaId: "", idem: idAcak(),
     i: 0, ans: Array(R.questions.length).fill(0), filter: "semua", hasil: null
   };
@@ -271,6 +271,7 @@
   /* ========== 2. DATA DIRI ========== */
   $("hex-intro").innerHTML = hexSVG({ R: .55, I: .8, A: .45, S: .7, E: .4, C: .6 });
   $("teks-setuju").textContent = CFG.TEKS_PERSETUJUAN || "";
+  $("teks-izin-bk").textContent = CFG.TEKS_IZIN_BK || "";
 
   document.querySelectorAll(".chips[data-key]").forEach((grp) => {
     grp.addEventListener("click", (e) => {
@@ -335,6 +336,7 @@
     e.preventDefault();
     state.nama = $("nama").value.trim();
     state.setuju = $("setuju").checked;
+    state.izinBk = $("izin-bk").checked;
     /* Nama sekolah yang diketik selalu diterima; memilih dari daftar hanya menambahkan NPSN */
     const ketikan = inpS.value.trim();
     if (ketikan !== state.sekolah) { state.sekolah = ketikan; state.npsn = ""; }
@@ -369,7 +371,7 @@
     /* state.idem dibuat sekali dan ikut tersimpan di progres, supaya kiriman yang
        diulang (retry otomatis, atau setelah halaman di-refresh) tidak membuat baris dobel. */
     const payload = {
-      action: "daftar", nama: state.nama, sekolah: state.sekolah, npsn: state.npsn, setuju: true,
+      action: "daftar", nama: state.nama, sekolah: state.sekolah, npsn: state.npsn, setuju: true, izinBk: !!state.izinBk,
       bukti: state.bukti.map((b) => ({ mime: b.mime, data: b.data })), hp: "",
       idem: state.idem, ref: ambilRef()
     };
@@ -838,7 +840,7 @@
   function tulisJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   function hapusProgres() { try { localStorage.removeItem(KUNCI_PROGRES); } catch (e) {} }
   function simpanProgres() {
-    const data = { ts: Date.now(), nama: state.nama, sekolah: state.sekolah, npsn: state.npsn, jalur: state.jalur, idem: state.idem,
+    const data = { ts: Date.now(), nama: state.nama, sekolah: state.sekolah, npsn: state.npsn, jalur: state.jalur, izinBk: !!state.izinBk, idem: state.idem,
       pesertaId: state.pesertaId, ans: state.ans, i: state.i, mulai: !!state.mulai, selesai: !!state.selesai,
       /* bukti hanya disimpan selama belum terkirim */
       bukti: state.pesertaId ? [] : state.bukti.map((b) => b && { mime: b.mime, data: b.data, preview: b.preview }) };
@@ -915,7 +917,7 @@
   const masihBaru = p && Date.now() - (p.ts || 0) < 24 * 3600 * 1000;
   if (masihBaru && p.mulai && !p.selesai && Array.isArray(p.ans) && p.ans.length === state.ans.length &&
       confirm("Kamu punya tes yang belum selesai (" + p.ans.filter(Boolean).length + " dari " + p.ans.length + " terjawab). Lanjutkan?")) {
-    Object.assign(state, { nama: p.nama, sekolah: p.sekolah, npsn: p.npsn, jalur: p.jalur, setuju: true,
+    Object.assign(state, { nama: p.nama, sekolah: p.sekolah, npsn: p.npsn, jalur: p.jalur, setuju: true, izinBk: !!p.izinBk,
       idem: p.idem || state.idem, pesertaId: p.pesertaId || "", bukti: p.bukti || [], ans: p.ans, i: Math.min(p.i || 0, p.ans.length - 1), mulai: true });
     if (!state.pesertaId) kirimPendaftaran();
     show("tes"); renderQ();
