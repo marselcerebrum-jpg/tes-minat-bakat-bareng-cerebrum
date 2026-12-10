@@ -30,7 +30,7 @@
     $("err").textContent = salah; $("err").classList.toggle("hidden", !salah);
     if (salah) return;
     st.target = target; st.skor = skor; simpan();
-    render(); $("hasil").scrollIntoView({ behavior: "smooth" });
+    render(); $("hasil").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
 
   function render() {

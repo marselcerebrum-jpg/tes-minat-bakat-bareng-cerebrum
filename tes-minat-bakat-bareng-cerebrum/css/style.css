@@ -38,7 +38,10 @@ body {
   font-size: 16px; line-height: 1.55;
 }
 h1, h2, h3 { font-family: "Montserrat", "Plus Jakarta Sans", system-ui, sans-serif; line-height: 1.12; margin: 0; letter-spacing: -0.01em; }
-button, input { font: inherit; color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+label, select, summary, input[type=checkbox], input[type=radio] { cursor: pointer; }
+select option { color: var(--ink); background: var(--bg); }
+.scroll-x { overflow-x: auto; }
 a { color: var(--brand); }
 img { max-width: 100%; }
 :focus-visible { outline: 3px solid var(--brand-mid); outline-offset: 2px; }

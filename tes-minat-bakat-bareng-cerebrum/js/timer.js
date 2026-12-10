@@ -32,8 +32,8 @@
   function gambarRiwayat() {
     if (!riwayat.length) { $("riwayat").innerHTML = `<p class="muted">Belum ada latihan. Sesi pertamamu akan muncul di sini.</p>`; return; }
     const tren = SUBTES.map((s) => [s, W.tren(riwayat.filter((r) => r.subtes === s.id))]).filter((x) => x[1]);
-    $("riwayat").innerHTML = `<table><thead><tr><th>Tanggal</th><th>Subtes</th><th>Soal</th><th>Rata-rata vs target</th></tr></thead><tbody>
-      ${riwayat.slice(-8).reverse().map((r) => `<tr><td>${esc(r.tgl)}</td><td>${esc(NAMA[r.subtes] || r.subtes)}</td><td>${r.dikerjakan}/${r.soal}</td><td>${desimal(r.rasio)}x</td></tr>`).join("")}</tbody></table>
+    $("riwayat").innerHTML = `<div class="scroll-x"><table><thead><tr><th>Tanggal</th><th>Subtes</th><th>Soal</th><th>Rata-rata vs target</th></tr></thead><tbody>
+      ${riwayat.slice(-8).reverse().map((r) => `<tr><td>${esc(r.tgl)}</td><td>${esc(NAMA[r.subtes] || r.subtes)}</td><td>${r.dikerjakan}/${r.soal}</td><td>${desimal(r.rasio)}x</td></tr>`).join("")}</tbody></table></div>
       ${tren.length ? `<ul class="plain">${tren.map(([s, t]) => `<li>${esc(s.nama)}: ${t.membaik ? "makin cepat" : t.memburuk ? "makin lambat" : "tetap"} (${desimal(t.pertama)}x ke ${desimal(t.terakhir)}x target dalam ${t.n} sesi)</li>`).join("")}</ul>` : ""}`;
   }
   gambarRiwayat();
