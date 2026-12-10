@@ -65,4 +65,15 @@ for (let i = 0; i < 5; i++) bk("20100001", "salah");
 assert.strictEqual(bk("20100001", "4821").ok, false, "terkunci setelah 5 kali gagal, bahkan dengan PIN benar");
 assert.ok(bk("20100001", "4821").pesan.includes("Terlalu banyak"));
 
+// Pencabutan izin: hanya arah cabut, menimpa kolom, tidak membuat baris baru
+const n0 = rows.length;
+assert.strictEqual(j(ctx.cabutIzin_({ id: ID, izin: false }, lock)).ok, true);
+assert.strictEqual(nilai("Izin Guru BK"), "Tidak"); assert.strictEqual(nilai("Izin Dicabut"), "NOW"); assert.strictEqual(rows.length, n0);
+for (const k in cacheMem) delete cacheMem[k];   // buka kunci dari uji sebelumnya
+assert.strictEqual(bk("20100001", "4821").siswa.length, 0, "setelah dicabut tidak tampil lagi");
+assert.strictEqual(j(ctx.cabutIzin_({ id: ID, izin: true }, lock)).ok, false, "tidak bisa membuka izin lewat ID");
+assert.strictEqual(j(ctx.cabutIzin_({ id: ID }, lock)).ok, false);
+assert.strictEqual(j(ctx.cabutIzin_({ id: "salah", izin: false }, lock)).ok, false);
+assert.strictEqual(j(ctx.cabutIzin_({ id: "TMB-261210-ZZZZZZ", izin: false }, lock)).ok, false);
+
 console.log("Code.gs: semua uji lolos");
