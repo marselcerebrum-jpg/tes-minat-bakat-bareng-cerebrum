@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Strategi Pemilihan Jurusan SNBP &amp; SNBT | Cerebrum</title>
+  <meta name="description" content="Cek posisimu di SNBP dan susun urutan pilihan jurusan SNBT berdasarkan skor tryout dan keketatan.">
+  <meta name="theme-color" content="#8A1C1C">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .sg h2 { font-size: 1.3rem; margin: 28px 0 8px; }
+    .sg .panel { margin-top: 14px; }
+    .sg .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .sg input[type=number], .sg input[type=text], .sg select { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+    .sg .pilihan { border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 12px; background: var(--surface); }
+    .sg .pilihan h3 { margin: 0 0 10px; font-size: 1rem; }
+    .sg .cek { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: .9rem; }
+    .sg ul.hasil { list-style: none; padding: 0; margin: 10px 0 0; }
+    .sg ul.hasil li { padding: 10px 12px; border-radius: 12px; margin-bottom: 8px; font-size: .92rem; }
+    .sg li.p { background: var(--ok-soft); } .sg li.t { background: var(--brand-soft); } .sg li.n { background: var(--bg); border: 1px solid var(--line); }
+    .sg li small { display: block; color: var(--muted); }
+    .sg .vonis { font-weight: 700; padding: 14px; border-radius: 14px; margin-top: 12px; }
+    .sg .vonis.kuat { background: var(--ok-soft); } .sg .vonis.lemah { background: var(--brand-soft); color: var(--warn); } .sg .vonis.seimbang { background: var(--bg); border: 1px solid var(--line); }
+    .sg .salah { color: var(--warn); } .sg .info { color: var(--muted); }
+    .sg .aksi { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .sg .tes-info { background: var(--brand-soft); border-radius: 14px; padding: 12px 14px; margin-top: 14px; }
+  </style>
+</head>
+<body>
+<div class="wrap sg">
+  <header class="top">
+    <a class="brand" href="./" aria-label="Kembali ke Tes Minat &amp; Bakat">
+      <span class="logo-pill"><img src="assets/logo-cerebrum.png" alt="Cerebrum" width="153" height="25"></span>
+    </a>
+    <a href="./">← Tes minat bakat</a>
+  </header>
+
+  <main>
+    <p class="kicker">Strategi Pemilihan Jurusan</p>
+    <h1 style="font-size:clamp(1.8rem,4.5vw,2.6rem);margin:0 0 10px">Pilih jurusan dengan hitungan, bukan tebakan.</h1>
+    <p class="muted narrow">Isi datamu, lalu lihat posisimu dan urutan pilihan yang masuk akal. Data keketatan dan daya tampung diambil dari <a href="https://snpmb.id" target="_blank" rel="noopener">snpmb.id</a> (cara ceknya ada di tiap bagian).</p>
+
+    <div class="tes-info hidden" id="tes-info"></div>
+
+    <div class="field" style="margin-top:20px">
+      <span class="f" id="lbl-jalur">Kamu mau lihat strategi jalur apa?</span>
+      <div class="chips" role="group" aria-labelledby="lbl-jalur" id="jalur">
+        <button class="chip" type="button" data-v="SNBP" aria-pressed="false">SNBP (rapor)</button>
+        <button class="chip" type="button" data-v="SNBT" aria-pressed="false">SNBT (UTBK)</button>
+      </div>
+    </div>
+
+    <!-- SNBP -->
+    <section id="p-snbp" class="hidden">
+      <h2>1. Cek posisimu di SNBP</h2>
+      <p class="muted narrow">Jawab jujur. Hasilnya membandingkan faktor pendukung dan faktor tantangan.</p>
+      <form class="panel" id="f-snbp" novalidate>
+        <div class="row">
+          <div class="field"><label class="f" for="s-rapor">Rata-rata rapor sem 1–5</label><input type="number" id="s-rapor" step="0.01" min="0" max="100" inputmode="decimal" required></div>
+          <div class="field"><label class="f" for="s-tren">Tren nilai</label><select id="s-tren"><option value="stabil">Stabil</option><option value="naik">Naik</option><option value="turun">Turun / naik-turun</option></select></div>
+          <div class="field"><label class="f" for="s-rank">Ranking paralel</label><input type="number" id="s-rank" min="1" inputmode="numeric" placeholder="mis. 12"></div>
+          <div class="field"><label class="f" for="s-akre">Akreditasi sekolah</label><select id="s-akre"><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></div>
+          <div class="field"><label class="f" for="s-tka">Skor TKA (boleh kosong)</label><input type="number" id="s-tka" min="0" max="100" step="0.1" inputmode="decimal"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label class="f" for="s-prest">Punya sertifikat prestasi relevan?</label><select id="s-prest"><option value="0">Tidak</option><option value="1">Ya</option></select></div>
+          <div class="field"><label class="f" for="s-alum">Ada alumni sekolah lolos di jurusan/PTN yang sama?</label><select id="s-alum"><option value="0">Belum ada / tidak tahu</option><option value="1">Ada</option></select></div>
+          <div class="field"><label class="f" for="s-lintas">Lintas jurusan (beda dengan mapel pendukung)?</label><select id="s-lintas"><option value="0">Tidak</option><option value="1">Ya</option></select></div>
+          <div class="field"><label class="f" for="s-pes">Ada siswa lain di sekolahmu bernilai lebih tinggi untuk jurusan yang sama?</label><select id="s-pes"><option value="0">Tidak</option><option value="1">Ada</option></select></div>
+        </div>
+        <p class="error hidden" id="e-snbp" role="alert"></p>
+        <button class="btn" type="submit">Lihat posisiku</button>
+      </form>
+      <div id="o-snbp"></div>
+
+      <h2>2. Susun pilihan SNBP (maksimal 2)</h2>
+      <p class="muted narrow">Buka snpmb.id → SNBP → daftar PTN → pilih PTN → <em>Lihat Prodi</em> → klik nama jurusan untuk melihat keketatan (persen diterima). Persentase kecil = ketat. Boleh hanya 1 pilihan. Yang lolos SNBP wajib mengambil dan <strong>diblokir dari SNBT sampai 3 tahun</strong>, jadi pilih yang benar-benar siap kamu ambil.</p>
+      <div id="pil-snbp"></div>
+      <div class="aksi"><button class="btn ghost" type="button" id="tambah-snbp">+ Tambah pilihan 2</button></div>
+      <div id="o-urut-snbp"></div>
+    </section>
+
+    <!-- SNBT -->
+    <section id="p-snbt" class="hidden">
+      <h2>1. Skor tryout-mu</h2>
+      <p class="muted narrow">Masukkan skor beberapa kali tryout (pisahkan dengan koma, minimal 3 lebih baik). Yang dipakai adalah rata-rata yang stabil, bukan skor tertinggi.</p>
+      <form class="panel" id="f-snbt" novalidate>
+        <div class="field"><label class="f" for="t-skor">Skor tryout</label><input type="text" id="t-skor" inputmode="decimal" placeholder="mis. 612, 640, 628"></div>
+        <p class="error hidden" id="e-snbt" role="alert"></p>
+        <button class="btn" type="submit">Hitung zonaku</button>
+      </form>
+      <div id="o-zona"></div>
+
+      <h2>2. Susun pilihan SNBT (maksimal 4)</h2>
+      <p class="muted narrow">Cek keketatan di snpmb.id → UTBK-SNBT → daftar PTN → <em>Lihat Prodi</em>. Pilihan 1 = jurusan impian, pilihan berikutnya sebaiknya makin longgar. 4 pilihan bukan kewajiban.</p>
+      <div id="pil-snbt"></div>
+      <div class="aksi"><button class="btn ghost" type="button" id="tambah-snbt">+ Tambah pilihan</button></div>
+      <div id="o-urut-snbt"></div>
+    </section>
+
+    <div class="aksi hidden" id="aksi-akhir">
+      <button class="btn" type="button" id="salin">Salin ringkasan</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>Alat bantu keputusan, bukan jaminan lolos. Ambang angka (mis. rapor 87/90, skor tryout 600/650, keketatan 15%) adalah panduan, bukan aturan resmi. Selalu cek aturan dan data terbaru di <a href="https://snpmb.id" target="_blank" rel="noopener">snpmb.id</a> dan laman PTN tujuan.</p>
+    <p>Mengacu pada ketentuan SNPMB dan panduan strategi pemilihan jurusan SNBP 2026 / SNBT 2027 dari @pejuangmasukptn x @ptrsyahira.</p>
+    <p class="copy">© <span id="yr"></span> Cerebrum</p>
+  </footer>
+</div>
+<script src="js/strategi-logic.js"></script>
+<script src="js/strategi.js"></script>
+</body>
+</html>
