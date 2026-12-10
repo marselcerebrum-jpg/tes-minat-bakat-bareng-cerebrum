@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jurusan yang Nyambung dengan Nilaimu | Cerebrum</title>
+  <meta name="description" content="Isi nilai rapor per mata pelajaran, lihat kelompok jurusan SNBP yang mata pelajaran pendukungnya paling cocok dengan nilaimu. Mengacu pada Kepmen 102/M/2025.">
+  <meta name="theme-color" content="#8A1C1C">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .jm h2 { font-size: 1.3rem; margin: 30px 0 8px; }
+    .jm fieldset { border: 0; padding: 0; margin: 18px 0 0; }
+    .jm legend { font-family: "Montserrat", sans-serif; font-weight: 700; padding: 0; margin-bottom: 8px; }
+    .jm .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px 14px; }
+    .jm input[type=text] { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-variant-numeric: tabular-nums; }
+    .jm input.salah { border-color: var(--warn); }
+    .jm .aksi { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+    .jm table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    .jm th, .jm td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .jm th { color: var(--muted); font-weight: 600; }
+    .jm td.n { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+    .jm td.m { color: var(--muted); font-size: .85rem; }
+    .jm .t-kuat { color: var(--ok); font-weight: 700; }
+    .jm .t-perlu { color: var(--warn); font-weight: 700; }
+    .jm summary { margin-top: 14px; font-weight: 600; }
+    .jm ul.plain { margin: 8px 0 0; padding-left: 20px; }
+    .jm .catatan { background: var(--brand-soft); border-radius: 14px; padding: 14px 16px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+<div class="wrap jm">
+  <header class="top">
+    <a class="brand" href="./" aria-label="Kembali ke Tes Minat &amp; Bakat">
+      <span class="logo-pill"><img src="assets/logo-cerebrum.png" alt="Cerebrum" width="153" height="25"></span>
+    </a>
+    <a href="strategi.html">Strategi jurusan →</a>
+  </header>
+
+  <main>
+    <p class="kicker">Jurusan dari nilai rapor</p>
+    <h1 style="font-size:clamp(1.8rem,4.5vw,2.6rem);margin:0 0 10px">Nilaimu paling nyambung ke jurusan apa?</h1>
+    <p class="muted narrow">Di SNBP, mata pelajaran pendukung tiap jurusan punya bobot paling besar. Isi nilai rapor rata-rata untuk mapel yang kamu punya, lalu lihat kelompok jurusan yang mapel pendukungnya paling kuat di nilaimu. Kosongkan mapel yang tidak kamu ambil.</p>
+
+    <form class="panel" id="f" novalidate style="margin-top:18px">
+      <fieldset><legend>Matematika dan sains</legend><div class="grid" id="g-sains"></div></fieldset>
+      <fieldset><legend>Bahasa</legend><div class="grid" id="g-bahasa"></div></fieldset>
+      <fieldset><legend>Sosial dan lainnya</legend><div class="grid" id="g-sosial"></div></fieldset>
+      <p class="error hidden" id="err" role="alert"></p>
+      <div class="aksi">
+        <button class="btn" type="submit">Cocokkan dengan jurusan</button>
+        <button class="btn ghost" type="button" id="hapus">Kosongkan</button>
+      </div>
+    </form>
+
+    <section id="hasil" class="hidden" aria-live="polite">
+      <h2>Kelompok jurusan yang paling nyambung</h2>
+      <div class="scroll-x" id="h-atas"></div>
+      <details id="h-sisa-wrap"><summary id="h-sisa-judul"></summary><div class="scroll-x" id="h-sisa"></div></details>
+      <details id="h-belum-wrap"><summary id="h-belum-judul"></summary><ul class="plain" id="h-belum"></ul></details>
+      <p class="muted" id="h-khusus"></p>
+      <div class="catatan">
+        <p style="margin:0 0 8px"><b>Cara membaca:</b> ini rata-rata nilai mapel pendukung yang kamu isi, bukan nilai resmi seleksi. Tiap PTN menentukan komposisi dan bobotnya sendiri. Ambang 87 dan 90 mengikuti panduan strategi SNBP, bukan aturan resmi. Nama jurusan di PTN bisa masuk kelompok yang berbeda dari tebakanmu, jadi cek kelompoknya di dokumen asli.</p>
+        <p style="margin:0">Sumber: <a href="" id="h-sumber" target="_blank" rel="noopener"></a>. Lanjut ke <a href="strategi.html">Strategi Jurusan</a> untuk menyusun urutan pilihan.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Alat bantu arah, bukan jaminan lolos. Aturan dan data terbaru ada di <a href="https://snpmb.id" target="_blank" rel="noopener">snpmb.id</a>. Nilai yang kamu isi hanya disimpan di perangkat ini.</p>
+    <p class="copy">© <span id="yr"></span> Cerebrum</p>
+  </footer>
+</div>
+<script src="js/mapel-data.js"></script>
+<script src="js/mapel-logic.js"></script>
+<script src="js/jurusan.js"></script>
+</body>
+</html>
