@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jadwal Belajar Mingguan SNBT | Cerebrum</title>
+  <meta name="description" content="Susun jadwal belajar mingguan dari roadmap topikmu, sesuai tanggal ujian dan jam belajar yang kamu punya.">
+  <meta name="theme-color" content="#8A1C1C">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Kontrol form dan label yang bisa diklik harus terlihat bisa diklik */
+    select, label, summary, input[type=checkbox], input[type=date] { cursor: pointer; }
+    .pl h2 { font-size: 1.3rem; margin: 28px 0 8px; }
+    .pl .panel { margin-top: 14px; }
+    .pl .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    .pl input[type=number], .pl input[type=date] { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+    .pl .kosong { border: 1px dashed var(--line); border-radius: 18px; padding: 22px; margin-top: 20px; background: var(--surface); }
+    .pl .kosong p { margin: 0 0 14px; }
+    .pl .ringkas { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-top: 18px; }
+    .pl .ringkas b { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 2.2rem; color: var(--brand); font-variant-numeric: tabular-nums; }
+    .pl .bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; margin-top: 8px; }
+    .pl .bar i { display: block; height: 100%; background: var(--brand); }
+    .pl .peringatan { background: var(--brand-soft); border-radius: 14px; padding: 14px 16px; margin-top: 16px; }
+    .pl .peringatan strong { display: block; color: var(--warn); margin-bottom: 4px; }
+    .pl .peringatan ul { margin: 8px 0 0; padding-left: 20px; }
+    .pl details.minggu { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); margin-top: 12px; }
+    .pl details.minggu > summary { padding: 14px 16px; display: flex; justify-content: space-between; gap: 12px; list-style: none; }
+    .pl details.minggu > summary::-webkit-details-marker { display: none; }
+    .pl details.minggu > summary small { color: var(--muted); font-weight: 500; }
+    .pl .hari { display: grid; grid-template-columns: 72px 1fr; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--line); }
+    .pl .hari.ini { background: var(--brand-soft); }
+    .pl .tgl { font-family: "Montserrat", sans-serif; font-weight: 800; line-height: 1.1; }
+    .pl .tgl span { display: block; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+    .pl .tgl small { font-weight: 600; color: var(--muted); }
+    .pl .hari p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .pl .hari p strong { color: var(--ink); }
+    .pl .sesi { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; font-size: .95rem; }
+    .pl .sesi input { margin-top: 4px; width: 18px; height: 18px; flex: none; }
+    .pl .sesi small { color: var(--muted); display: block; }
+    .pl .sesi input:checked + span { text-decoration: line-through; color: var(--muted); }
+    .pl .aksi { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    @media (max-width: 480px) { .pl .hari { grid-template-columns: 56px 1fr; padding: 12px; } }
+  </style>
+</head>
+<body>
+<div class="wrap pl">
+  <header class="top">
+    <a class="brand" href="./" aria-label="Kembali ke Tes Minat &amp; Bakat">
+      <span class="logo-pill"><img src="assets/logo-cerebrum.png" alt="Cerebrum" width="153" height="25"></span>
+    </a>
+    <a href="belajar.html">← Peta subtes</a>
+  </header>
+
+  <main>
+    <p class="kicker">Jadwal belajar mingguan</p>
+    <h1 style="font-size:clamp(1.8rem,4.5vw,2.6rem);margin:0 0 10px">Satu jam, satu topik, tiap hari.</h1>
+    <p class="muted narrow">Topik dari roadmap-mu dibagi ke hari-hari yang kamu punya sampai ujian. Satu sesi = satu jam. Seminggu sekali ada hari tryout, dan tujuh hari terakhir dipakai untuk revisi.</p>
+
+    <div class="kosong hidden" id="kosong">
+      <p id="kosong-teks"></p>
+      <a class="btn" href="belajar.html">Buat roadmap dulu</a>
+    </div>
+
+    <form class="panel hidden" id="f" novalidate>
+      <div class="row">
+        <div class="field"><label class="f" for="ujian">Tanggal ujian</label><input type="date" id="ujian" required></div>
+        <div class="field"><label class="f" for="j-wk">Jam belajar Senin sampai Jumat</label><input type="number" id="j-wk" min="0" max="12" step="1" inputmode="numeric" value="2"></div>
+        <div class="field"><label class="f" for="j-sab">Jam belajar Sabtu</label><input type="number" id="j-sab" min="0" max="12" step="1" inputmode="numeric" value="3"></div>
+        <div class="field"><label class="f" for="j-min">Jam belajar Minggu</label><input type="number" id="j-min" min="0" max="12" step="1" inputmode="numeric" value="2"></div>
+      </div>
+      <p class="hint">Isi 0 untuk hari libur. Hari Minggu yang punya jam dipakai untuk tryout dan evaluasi.</p>
+      <p class="error hidden" id="err" role="alert"></p>
+      <button class="btn" type="submit">Susun jadwal</button>
+    </form>
+
+    <section id="hasil" class="hidden" aria-live="polite">
+      <div class="ringkas"><b id="n-selesai"></b><span id="n-teks"></span></div>
+      <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+      <div id="peringatan"></div>
+      <div id="minggu"></div>
+      <div class="aksi">
+        <button class="btn ghost" type="button" id="susun-ulang">Susun ulang dari hari ini</button>
+        <a class="btn ghost" href="timer.html">Latihan dengan timer</a>
+      </div>
+      <p class="hint">Susun ulang membuang sesi yang sudah kamu centang dan menggeser sisanya maju mulai hari ini.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Lama tiap topik (2 sampai 4 sesi) adalah perkiraan editorial berdasarkan bobot dampak topik, bukan hasil ukur. Sesuaikan dengan kecepatanmu sendiri.</p>
+    <p class="copy">© <span id="yr"></span> Cerebrum</p>
+  </footer>
+</div>
+<script src="js/belajar-data.js"></script>
+<script src="js/belajar-logic.js"></script>
+<script src="js/waktu-logic.js"></script>
+<script src="js/planner.js"></script>
+</body>
+</html>
