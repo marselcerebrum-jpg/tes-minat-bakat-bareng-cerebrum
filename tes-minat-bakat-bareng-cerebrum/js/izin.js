@@ -18,7 +18,7 @@
       if (!res.ok) throw new Error(res.pesan || "Gagal.");
       $("v-ada").classList.add("hidden"); $("v-selesai").classList.remove("hidden");
     } catch (err) {
-      e.textContent = "Belum berhasil: " + (err.message === "Failed to fetch" ? "koneksi gagal" : err.message.replace(/.$/, "")) + ". Coba lagi.";
+      e.textContent = "Belum berhasil: " + (err.message === "Failed to fetch" ? "koneksi gagal" : err.message.replace(/[.]$/, "")) + ". Coba lagi.";
       e.classList.remove("hidden"); b.disabled = false; b.textContent = "Cabut izin guru BK";
     }
   });
