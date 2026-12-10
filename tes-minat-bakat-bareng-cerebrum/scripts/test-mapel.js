@@ -12,6 +12,14 @@ const per = (n) => D.KELOMPOK[n - 1].opsi.join(",");
 assert.strictEqual(per(36), "biologi,kimia"); assert.strictEqual(per(46), "sosiologi,pancasila");
 assert.strictEqual(per(9), "sosiologi,mat"); assert.strictEqual(per(33), "fisika,kimia,mat-tl");
 
+// Kurikulum 2013: 59 baris per peminatan, id dikenal, beda dengan Merdeka di baris yang memang beda
+["ipa", "ips", "bahasa"].forEach((kur) => { const L = D.untuk(kur); assert.strictEqual(L.length, 59); L.forEach((k, i) => { assert.strictEqual(k.no, i + 1); k.opsi.forEach((o) => assert.ok(id.has(o), kur + " " + k.no + " " + o)); }); });
+assert.strictEqual(D.untuk("merdeka"), D.KELOMPOK);
+assert.strictEqual(D.untuk("ips")[10].teks, "Fisika dan/atau Geografi"); assert.strictEqual(D.untuk("ipa")[10].teks, "Fisika dan/atau Matematika dari kelompok peminatan MIPA");
+assert.strictEqual(D.untuk("bahasa")[4].teks, "Antropologi"); assert.strictEqual(D.untuk("ipa")[4].teks, "Sejarah Indonesia");
+assert.deepStrictEqual(D.untuk("ips").filter((k) => !k.opsi.length).map((k) => k.no), [32]);
+assert.strictEqual(M.cocok({ biologi: 80, kimia: 90 }, D.untuk("ips")).dinilai.find((k) => k.no === 41).skor, 80, "IPS Kesmas: Sosiologi dan/atau Biologi, hanya Biologi diisi");
+
 // Validasi
 const v = M.validasi({ mat: "88,5", kimia: "", fisika: "101", biologi: "abc", ekonomi: " 90 " });
 assert.deepStrictEqual(v.nilai, { mat: 88.5, ekonomi: 90 });
