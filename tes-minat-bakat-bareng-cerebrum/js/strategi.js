@@ -154,6 +154,27 @@
     setTimeout(() => { $("salin").textContent = "Salin ringkasan"; }, 2000);
   });
 
+  /* ---------- Simpan ke Sheet (butuh ID peserta dari tes minat) ---------- */
+  $("simpan").addEventListener("click", async () => {
+    const j = st.jalur.toLowerCase(), info = $("simpan-info");
+    const kabar = (t) => { info.textContent = t; info.classList.remove("hidden"); };
+    const api = ((window.CONFIG || {}).APPS_SCRIPT_URL || "").trim();
+    if (!api) return kabar("Mode demo: belum tersambung ke penyimpanan.");
+    if (!tes || !tes.id) return kabar("Strategi hanya bisa disimpan setelah kamu mengikuti tes minat di perangkat ini. Salin ringkasan sebagai gantinya.");
+    const pilihan = ringkas[j].filter((x) => x.nama || x.k >= 0).map((x) =>
+      [x.nama || "(tanpa nama)", j === "snbt" ? x.jenjang : "", x.k >= 0 ? "keketatan " + pct(x.k) + "%" : "", x.ini > 0 ? "DT " + x.ini + (x.lalu > 0 ? "/" + x.lalu : "") : ""].filter(Boolean).join(" | "));
+    if (!pilihan.length) return kabar("Isi minimal 1 pilihan dulu.");
+    const posisi = j === "snbp" ? (vonisSnbp ? `${vonisSnbp.hasil}: ${vonisSnbp.pendukung.length} pendukung, ${vonisSnbp.tantangan.length} tantangan` : "")
+      : (zona ? `tryout rata-rata ${zona.rata} (${zona.zona})` : "");
+    const b = $("simpan"); b.disabled = true; b.textContent = "Menyimpan…";
+    try {
+      const res = await fetch(api, { method: "POST", body: JSON.stringify({ action: "strategi", id: tes.id, jalur: st.jalur, posisi, pilihan }) });
+      const r = await res.json();
+      kabar(r.ok ? "Strategimu sudah tersimpan. Kamu bisa memperbaruinya kapan saja." : "Belum tersimpan: " + (r.pesan || "coba lagi."));
+    } catch (e) { kabar("Belum tersimpan karena koneksi bermasalah. Coba lagi."); }
+    b.disabled = false; b.textContent = "Simpan strategi ke Cerebrum";
+  });
+
   /* ---------- Mulai ---------- */
   $("t-skor").value = st.skor || "";
   $("yr").textContent = new Date().getFullYear();

@@ -192,6 +192,7 @@ function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents);
     if (d.action === 'hasil') return simpanHasil_(d, lock);
+    if (d.action === 'strategi') return simpanStrategi_(d, lock);
     if (d.action !== 'daftar') return json_({ ok: false, pesan: 'Aksi tidak dikenal.' });
 
     /* Poka-yoke anti-bot: kolom jebakan harus kosong */
@@ -281,6 +282,27 @@ function simpanHasil_(d, lock) {
   isi['Rumpun Teratas'] = atas.join(' | ');
   isi['Waktu Hasil'] = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss');
 
+  return tulisKolom_(id, isi, lock);
+}
+
+/* ---------- POST: strategi jurusan (dari strategi.html) ---------- */
+function simpanStrategi_(d, lock) {
+  var id = String(d.id || '').toUpperCase().trim();
+  if (!POLA_ID.test(id)) return json_({ ok: false, pesan: 'ID peserta tidak valid.' });
+  var jalur = String(d.jalur || '');
+  if (!/^(SNBP|SNBT)$/.test(jalur)) return json_({ ok: false, pesan: 'Jalur tidak valid.' });
+  var pilihan = Array.isArray(d.pilihan) ? d.pilihan.slice(0, 4).map(function (s) { return aman_(String(s).trim().slice(0, 160)); }).filter(String) : [];
+  if (!pilihan.length) return json_({ ok: false, pesan: 'Isi minimal 1 pilihan.' });
+  return tulisKolom_(id, {
+    'Strategi Jalur': jalur,
+    'Strategi Posisi': aman_(String(d.posisi || '').slice(0, 160)),
+    'Strategi Pilihan': pilihan.map(function (s, i) { return (i + 1) + '. ' + s; }).join('\n'),
+    'Strategi Diperbarui': Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss')
+  }, lock);
+}
+
+/* Menimpa kolom (berdasarkan nama) pada baris peserta; kolom baru dibuat otomatis */
+function tulisKolom_(id, isi, lock) {
   lock.waitLock(20000);
   var r = cariBarisById_(id);
   if (!r) return json_({ ok: false, pesan: 'Peserta tidak ditemukan.' });

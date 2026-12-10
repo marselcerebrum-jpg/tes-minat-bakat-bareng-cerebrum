@@ -460,7 +460,7 @@
     if (!state.hasil) return;
     const { sc, code } = state.hasil;
     /* Dibaca halaman Strategi Jurusan (strategi.html) */
-    tulisJSON("tmb_hasil", { kode: code.join(""), jalur: state.jalur, atas: ranking(sc, "semua").slice(0, 3).map((r) => r.label) });
+    tulisJSON("tmb_hasil", { id: state.pesertaId || "", kode: code.join(""), jalur: state.jalur, atas: ranking(sc, "semua").slice(0, 3).map((r) => r.label) });
     if (DEMO || !state.pesertaId) return;
     const skor = {};
     ORDER.forEach((t) => { skor[t] = Math.round(sc[t] * 100); });
