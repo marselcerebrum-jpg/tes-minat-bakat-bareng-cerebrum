@@ -77,7 +77,19 @@
     [59, "Studi Humanitas", "Antropologi dan/atau Sosiologi", ["antropologi", "sosiologi"]]
   ];
 
+  /* Rumpun tes minat (kunci di riasec.js) -> nomor kelompok Kepmen. PERKIRAAN editorial kami, bukan dari dokumen:
+     Kepmen memetakan kelompok, bukan nama prodi. Sistem Informasi, Teknik Industri, Hubungan Internasional dll. paling tidak pasti. */
+  const RUMPUN = {
+    kedokteran: [36], dokter_gigi: [37], dokter_hewan: [38], farmasi: [39], keperawatan: [43], kesmas: [41], gizi: [40],
+    informatika: [17], sisfo: [45], elektro: [33], sipil: [33], mesin: [33], industri: [33], tekkim: [33], lingkungan: [34],
+    arsitektur: [23], agrotek: [20], agribisnis: [20], kehutanan: [35], kelautan: [12, 22], statistika: [57], matematika: [19],
+    sains: [10, 13, 15], dkv: [25], desain: [25], seni: [1], psikologi: [9], pgsd: [32], bk: [32], pend_inggris: [32], pend_mtk: [32],
+    olahraga: [49], komunikasi: [31], akuntansi: [26], manajemen: [27], bisnis_digital: [30], adm_bisnis: [29], ekonomi: [7],
+    hukum: [46], hi: [6], adm_publik: [48], politik: [6], sosiologi: [6], sastra_inggris: [4], sastra_indo: [4], pariwisata: [50]
+  };
+
   root.MAPEL_DATA = {
+    RUMPUN,
     SUMBER: "Kepmen Pendidikan Dasar dan Menengah No. 102/M/2025, Lampiran",
     LINK: "https://drive.google.com/file/d/1kHPPpHFCbeABqM5edmpXbBMlYEmF8qBB/view",
     MAPEL,

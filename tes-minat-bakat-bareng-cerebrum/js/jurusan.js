@@ -36,6 +36,14 @@
     $("h-belum-judul").textContent = `${r.belum.length} kelompok belum bisa dinilai (mapel pendukungnya belum kamu isi)`;
     $("h-belum").innerHTML = r.belum.map((k) => `<li>${esc(k.nama)}: ${esc(k.teks)}</li>`).join("");
     $("h-khusus").textContent = r.khusus.length ? "Kelompok Pendidikan tidak menyebut mapel tertentu: mapel pendukungnya mengikuti program studi kependidikan yang kamu pilih, jadi tidak diurutkan di sini." : "";
+    const tes = (() => { try { return JSON.parse(localStorage.getItem("tmb_hasil")); } catch (e) { return null; } })();
+    const atas = tes && Array.isArray(tes.atas) ? tes.atas : [];
+    $("h-gabung").innerHTML = atas.length ? M.gabung(v.nilai, atas, window.RIASEC.rumpun, D.RUMPUN, D.KELOMPOK).map((x) => {
+      const nm = x.kelompok.map((k) => k.nama).join(", ") || "belum dipetakan";
+      const isi = x.skor != null ? `Nilai mapel pendukungnya ${String(x.skor).replace(".", ",")}: <b>${{ kuat: "Kuat", kompetitif: "Kompetitif", perlu: "Perlu dikuatkan" }[x.tingkat]}</b>.`
+        : x.kelompok.length ? `Isi nilai mapel ini untuk menilai: ${esc(x.perlu.join("; "))}.` : "Belum ada pemetaan ke kelompok Kepmen.";
+      return `<div class="gb"><b>${esc(x.label)}</b><p class="muted">Kelompok: ${esc(nm)}</p><p>${isi}</p></div>`;
+    }).join("") : `<p class="muted">Belum ada hasil tes minat di perangkat ini. <a href="./">Ikut tes minat</a> dulu, lalu kembali ke sini untuk melihat minat dan nilaimu berdampingan.</p>`;
     $("hasil").classList.remove("hidden");
     $("hasil").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
