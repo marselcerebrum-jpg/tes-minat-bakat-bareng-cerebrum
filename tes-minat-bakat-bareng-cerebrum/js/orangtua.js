@@ -4,7 +4,9 @@
   const baca = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   const d = new Date(), hariIni = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   $("yr").textContent = d.getFullYear();
-  const r = ORTU.ringkas({ hasil: baca("tmb_hasil"), strategi: baca("tmb_strategi"), belajar: baca("tmb_belajar"), planner: baca("tmb_planner"),
+  const nilai = baca("tmb_mapel") || {};
+  const mapel = MAPEL.cocok(nilai, MAPEL_DATA.KELOMPOK).dinilai.slice(0, 3).map((k) => ({ nama: k.nama, skor: k.skor }));
+  const r = ORTU.ringkas({ mapel, hasil: baca("tmb_hasil"), strategi: baca("tmb_strategi"), belajar: baca("tmb_belajar"), planner: baca("tmb_planner"),
     tipe: window.RIASEC.types, subtes: window.BELAJAR_DATA.SUBTES, hariIni });
   $("isi").innerHTML = r.bagian.map((b) => `<h2>${esc(b.judul)}</h2><ul>${b.baris.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`).join("");
   const kabar = (t) => { $("info").textContent = t; };
