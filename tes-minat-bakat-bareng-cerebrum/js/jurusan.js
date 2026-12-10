@@ -41,6 +41,7 @@
     $("h-gabung").innerHTML = atas.length ? M.gabung(v.nilai, atas, window.RIASEC.rumpun, D.RUMPUN, D.KELOMPOK).map((x) => {
       const nm = x.kelompok.map((k) => k.nama).join(", ") || "belum dipetakan";
       const isi = x.skor != null ? `Nilai mapel pendukungnya ${String(x.skor).replace(".", ",")}: <b>${{ kuat: "Kuat", kompetitif: "Kompetitif", perlu: "Perlu dikuatkan" }[x.tingkat]}</b>.`
+        : x.kelompok.some((k) => !k.opsi.length) ? "Mapel pendukungnya mengikuti program studi kependidikan yang kamu pilih, jadi tidak dinilai di sini."
         : x.kelompok.length ? `Isi nilai mapel ini untuk menilai: ${esc(x.perlu.join("; "))}.` : "Belum ada pemetaan ke kelompok Kepmen.";
       return `<div class="gb"><b>${esc(x.label)}</b><p class="muted">Kelompok: ${esc(nm)}</p><p>${isi}</p></div>`;
     }).join("") : `<p class="muted">Belum ada hasil tes minat di perangkat ini. <a href="./">Ikut tes minat</a> dulu, lalu kembali ke sini untuk melihat minat dan nilaimu berdampingan.</p>`;
