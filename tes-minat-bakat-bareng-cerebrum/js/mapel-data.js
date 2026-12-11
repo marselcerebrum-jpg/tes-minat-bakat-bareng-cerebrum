@@ -2,13 +2,13 @@
  * Mata pelajaran pendukung program studi SNBP, kolom Kurikulum Merdeka.
  * Sumber: Keputusan Menteri Pendidikan Dasar dan Menengah No. 102/M/2025 (29 Juli 2025), Lampiran,
  * 59 kelompok program studi. Dibaca langsung dari halaman dokumen, lalu dicek per baris.
- * "dan/atau" = satu atau dua mapel itu relevan. Kolom Kurikulum 2013 sengaja tidak dimasukkan.
+ * "dan/atau" = satu atau dua mapel itu relevan. Kolom Kurikulum 2013 (IPA, IPS, Bahasa) ada di K13 di bawah.
  * Baris 32 (Pendidikan) tidak menyebut mapel tertentu: tergantung program studi kependidikannya.
  */
 (function (root) {
   const MAPEL = [
     ["mat", "Matematika"], ["mat-tl", "Matematika Tingkat Lanjut"],
-    ["bind-tl", "Bahasa Indonesia Tingkat Lanjut"], ["bing", "Bahasa Inggris"], ["bing-tl", "Bahasa Inggris Tingkat Lanjut"], ["basing", "Bahasa asing lainnya"],
+    ["bind", "Bahasa Indonesia"], ["bind-tl", "Bahasa Indonesia Tingkat Lanjut"], ["bing", "Bahasa Inggris"], ["bing-tl", "Bahasa Inggris Tingkat Lanjut"], ["basing", "Bahasa asing lainnya"],
     ["fisika", "Fisika"], ["kimia", "Kimia"], ["biologi", "Biologi"],
     ["ekonomi", "Ekonomi"], ["sosiologi", "Sosiologi"], ["geografi", "Geografi"], ["antropologi", "Antropologi"],
     ["sejarah", "Sejarah"], ["pancasila", "Pendidikan Pancasila"], ["seni", "Seni Budaya"], ["pjok", "PJOK"]
@@ -77,6 +77,48 @@
     [59, "Studi Humanitas", "Antropologi dan/atau Sosiologi", ["antropologi", "sosiologi"]]
   ];
 
+  /* Kolom Kurikulum 2013 dari dokumen yang sama, per baris: [IPA, IPS, Bahasa], masing-masing [teks resmi, id mapel].
+     "Matematika dari kelompok peminatan MIPA" dipetakan ke Matematika biasa. "Bahasa dan Sastra Inggris" ke Bahasa Inggris. */
+  const x = (t, i) => [[t, i], [t, i], [t, i]];
+  const MIPA = (t, i) => [[t, i], [t.replace(" dari kelompok peminatan MIPA", ""), i], [t.replace(" dari kelompok peminatan MIPA", ""), i]];
+  const S = x("Sosiologi", ["sosiologi"]);
+  const TIGA = [["Sejarah Indonesia", ["sejarah"]], ["Sosiologi", ["sosiologi"]], ["Antropologi", ["antropologi"]]];
+  const MAT = MIPA("Matematika dari kelompok peminatan MIPA", ["mat"]);
+  const FM = MIPA("Fisika dan/atau Matematika dari kelompok peminatan MIPA", ["fisika", "mat"]);
+  const BIO = x("Biologi", ["biologi"]), EK = [["Matematika dan/atau Ekonomi", ["mat", "ekonomi"]], ["Ekonomi", ["ekonomi"]], ["Matematika dan/atau Ekonomi", ["mat", "ekonomi"]]];
+  const K13 = {
+    1: x("Seni Budaya", ["seni"]), 2: x("Sejarah Indonesia", ["sejarah"]), 3: x("Bahasa Indonesia dan/atau Bahasa Inggris", ["bind", "bing"]),
+    4: x("Bahasa Indonesia dan/atau bahasa asing yang relevan", ["bind", "basing"]), 5: TIGA, 6: TIGA,
+    7: [["Matematika", ["mat"]], ["Ekonomi dan/atau matematika", ["ekonomi", "mat"]], ["Matematika", ["mat"]]], 8: x("PPKn", ["pancasila"]),
+    9: [["Matematika", ["mat"]], ["Sosiologi", ["sosiologi"]], ["Matematika", ["mat"]]], 10: x("Kimia", ["kimia"]),
+    11: [FM[0], ["Fisika dan/atau Geografi", ["fisika", "geografi"]], FM[2]], 12: [["Biologi", ["biologi"]], ["Biologi dan/atau Geografi", ["biologi", "geografi"]], ["Biologi", ["biologi"]]],
+    13: BIO, 14: x("Fisika", ["fisika"]), 15: x("Fisika", ["fisika"]), 16: FM, 17: MAT, 18: MAT, 19: MAT, 20: BIO, 21: BIO, 22: BIO,
+    23: x("Matematika dan/atau Fisika", ["mat", "fisika"]), 24: [["Matematika", ["mat"]], ["Ekonomi dan/atau Matematika", ["ekonomi", "mat"]], ["Matematika", ["mat"]]],
+    25: x("Seni Budaya dan/atau Matematika", ["seni", "mat"]), 26: EK, 27: EK, 28: EK, 29: EK, 30: EK,
+    31: [["Bahasa Indonesia dan/atau Sosiologi", ["bind", "sosiologi"]], ["Sosiologi", ["sosiologi"]], ["Antropologi dan/atau Sosiologi", ["antropologi", "sosiologi"]]],
+    32: x("Paling banyak 1 (satu) mata pelajaran pendukung yang relevan dengan program studi kependidikannya", []),
+    33: MIPA("Fisika/Kimia dan/atau Matematika dari kelompok peminatan MIPA", ["fisika", "kimia", "mat"]), 34: BIO, 35: BIO,
+    36: x("Biologi dan/atau Kimia", ["biologi", "kimia"]), 37: x("Biologi dan/atau Kimia", ["biologi", "kimia"]), 38: x("Biologi dan/atau Kimia", ["biologi", "kimia"]),
+    39: x("Biologi dan/atau Kimia", ["biologi", "kimia"]), 40: x("Biologi dan/atau Kimia", ["biologi", "kimia"]),
+    41: [["Biologi", ["biologi"]], ["Sosiologi dan/atau Biologi", ["sosiologi", "biologi"]], ["Biologi", ["biologi"]]], 42: BIO, 43: BIO, 44: BIO, 45: MAT,
+    46: [["PPKn", ["pancasila"]], ["Sosiologi dan/atau PPKn", ["sosiologi", "pancasila"]], ["PPKn", ["pancasila"]]],
+    47: [["PPKn dan/atau Sosiologi", ["pancasila", "sosiologi"]], ["Sosiologi", ["sosiologi"]], ["PPKn dan/atau Antropologi", ["pancasila", "antropologi"]]],
+    48: [["PPKn dan/atau Sosiologi", ["pancasila", "sosiologi"]], ["Sosiologi", ["sosiologi"]], ["PPKn dan/atau Antropologi", ["pancasila", "antropologi"]]],
+    49: [["Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK) dan/atau Biologi", ["pjok", "biologi"]], ["PJOK", ["pjok"]], ["PJOK", ["pjok"]]],
+    50: [["Bahasa Inggris dan/atau Ekonomi", ["bing", "ekonomi"]], ["Ekonomi dan/atau Bahasa Inggris", ["ekonomi", "bing"]], ["Bahasa dan Sastra Inggris dan/atau Bahasa Asing lainnya", ["bing", "basing"]]],
+    51: MAT, 52: x("Biologi dan/atau Matematika", ["biologi", "mat"]),
+    53: [["Fisika dan/atau Matematika", ["fisika", "mat"]], ["Geografi dan/atau Matematika", ["geografi", "mat"]], ["Matematika", ["mat"]]],
+    54: MIPA("Biologi dan/atau Matematika dari kelompok peminatan MIPA", ["biologi", "mat"]), 55: BIO, 56: x("Kimia dan/atau Biologi", ["kimia", "biologi"]),
+    57: MAT, 58: BIO, 59: [["PPKn dan/atau Sosiologi", ["pancasila", "sosiologi"]], ["Sosiologi", ["sosiologi"]], ["Antropologi", ["antropologi"]]]
+  };
+  const KUR = { merdeka: 0, ipa: 0, ips: 1, bahasa: 2 };
+  /* Daftar kelompok menurut kurikulum siswa: "merdeka" | "ipa" | "ips" | "bahasa" (K13 per peminatan). */
+  function untuk(kur) {
+    if (kur === "merdeka" || !(kur in KUR)) return BARIS_OBJ;
+    return BARIS_OBJ.map((k) => { const [teks, opsi] = K13[k.no][KUR[kur]]; return { no: k.no, nama: k.nama, teks, opsi }; });
+  }
+  const BARIS_OBJ = BARIS.map(([no, nama, teks, opsi]) => ({ no, nama, teks, opsi }));
+
   /* Rumpun tes minat (kunci di riasec.js) -> nomor kelompok Kepmen. PERKIRAAN editorial kami, bukan dari dokumen:
      Kepmen memetakan kelompok, bukan nama prodi. Sistem Informasi, Teknik Industri, Hubungan Internasional dll. paling tidak pasti. */
   const RUMPUN = {
@@ -93,7 +135,7 @@
     SUMBER: "Kepmen Pendidikan Dasar dan Menengah No. 102/M/2025, Lampiran",
     LINK: "https://drive.google.com/file/d/1kHPPpHFCbeABqM5edmpXbBMlYEmF8qBB/view",
     MAPEL,
-    KELOMPOK: BARIS.map(([no, nama, teks, opsi]) => ({ no, nama, teks, opsi }))
+    KELOMPOK: BARIS_OBJ, K13, untuk
   };
   if (typeof module !== "undefined" && module.exports) module.exports = root.MAPEL_DATA;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -1,10 +1,10 @@
 # Panduan rilis
 
-Lima langkah agar semua fitur di PR #1 sampai #14 aktif. Urutannya penting. Yang tidak dikerjakan Claude: merge PR, redeploy, mengisi sheet, dan setelan Vercel, karena itu ada di akun Anda.
+Lima langkah agar semua fitur di PR #1 sampai #15 aktif. Urutannya penting. Yang tidak dikerjakan Claude: merge PR, redeploy, mengisi sheet, dan setelan Vercel, karena itu ada di akun Anda.
 
 ## 1. Merge PR berurutan
 
-Setiap PR bertumpu pada PR sebelumnya. Merge dari #1 ke #14, satu per satu. Setelah tiap merge, GitHub biasanya mengarahkan PR berikutnya ke `main` otomatis. Kalau tidak, ubah "base" PR berikutnya ke `main` sebelum merge.
+Setiap PR bertumpu pada PR sebelumnya. Merge dari #1 ke #15, satu per satu. Setelah tiap merge, GitHub biasanya mengarahkan PR berikutnya ke `main` otomatis. Kalau tidak, ubah "base" PR berikutnya ke `main` sebelum merge.
 
 ## 2. Redeploy Apps Script (sekali, setelah semua merge)
 

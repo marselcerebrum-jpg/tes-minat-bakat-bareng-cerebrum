@@ -46,9 +46,10 @@
   <main>
     <p class="kicker">Jurusan dari nilai rapor</p>
     <h1 style="font-size:clamp(1.8rem,4.5vw,2.6rem);margin:0 0 10px">Nilaimu paling nyambung ke jurusan apa?</h1>
-    <p class="muted narrow">Di SNBP, mata pelajaran pendukung tiap jurusan punya bobot paling besar. Isi nilai rapor rata-rata untuk mapel yang kamu punya, lalu lihat kelompok jurusan yang mapel pendukungnya paling kuat di nilaimu. Kosongkan mapel yang tidak kamu ambil.</p>
+    <p class="muted narrow">Di SNBP, mata pelajaran pendukung tiap jurusan punya bobot paling besar. Isi nilai rapor rata-rata untuk mapel yang kamu punya, lalu lihat kelompok jurusan yang mapel pendukungnya paling kuat di nilaimu. Kosongkan mapel yang tidak kamu ambil. Siswa SMK belum didukung.</p>
 
     <form class="panel" id="f" novalidate style="margin-top:18px">
+      <div class="field"><label class="f" for="kur">Kurikulum dan peminatanmu</label><select id="kur"><option value="merdeka">Kurikulum Merdeka</option><option value="ipa">Kurikulum 2013, IPA</option><option value="ips">Kurikulum 2013, IPS</option><option value="bahasa">Kurikulum 2013, Bahasa</option></select></div>
       <fieldset><legend>Matematika dan sains</legend><div class="grid" id="g-sains"></div></fieldset>
       <fieldset><legend>Bahasa</legend><div class="grid" id="g-bahasa"></div></fieldset>
       <fieldset><legend>Sosial dan lainnya</legend><div class="grid" id="g-sosial"></div></fieldset>
