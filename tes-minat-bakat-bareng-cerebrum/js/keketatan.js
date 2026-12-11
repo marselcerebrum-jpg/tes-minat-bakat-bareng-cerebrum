@@ -18,6 +18,7 @@
       <p class="sub">${esc(b.ptn)} · ${esc(b.jenjang)}</p>
       <p class="angka"><span class="${kelas(k.pct)}">${persen(k.pct)} diterima (${K.pita(k.pct)})</span> pada ${k.t}</p>
       <p class="angka">Peminat ${k.t}: ${num(k.peminat)}. Daya tampung ${k.t}: ${num(k.dt)}. Kuota ${D.tahunKuota}: ${num(b.kuota)}.</p>
+      <button class="btn ghost" type="button" data-pilih="${esc(b.kode)}" style="margin-top:10px">Pilih untuk strategi SNBP</button>
       <details><summary>Riwayat 2021 sampai 2025</summary>
         <p style="margin:8px 0 0">${esc(K.tren(b))}</p>
         <div class="scroll-x"><table><thead><tr><th scope="col">Tahun</th><th scope="col">Peminat</th><th scope="col">Kuota</th><th scope="col">Diterima</th></tr></thead><tbody>${baris}</tbody></table></div>
@@ -37,6 +38,15 @@
     tampil = UKURAN;
     gambar();
   }
+
+  $("hasil").addEventListener("click", (e) => {
+    const kode = e.target.dataset.pilih; if (!kode) return;
+    const b = hasil.find((x) => x.kode === kode);
+    let st = null; try { st = JSON.parse(localStorage.getItem("tmb_strategi")); } catch (x) {}
+    const r = K.keStrategi(st, b);
+    if (r.ok) { try { localStorage.setItem("tmb_strategi", JSON.stringify(r.st)); } catch (x) { r.ok = false; r.pesan = "Penyimpanan di perangkat ini ditolak browser, jadi pilihan belum tersimpan."; } }
+    $("pesan").innerHTML = esc(r.pesan) + (r.ok ? ' <a href="strategi.html">Buka Strategi</a>' : "");
+  });
 
   let t;
   $("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(cari, 150); });
