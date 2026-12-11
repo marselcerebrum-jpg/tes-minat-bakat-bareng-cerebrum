@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Timer Latihan Soal SNBT | Cerebrum</title>
+  <meta name="description" content="Latihan soal dengan batas waktu per subtes. Lihat soal mana yang memakan waktu terlalu lama dan apakah kecepatanmu membaik.">
+  <meta name="theme-color" content="#8A1C1C">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    select, label, summary { cursor: pointer; }
+    .tm h2 { font-size: 1.3rem; margin: 28px 0 8px; }
+    .tm .panel { margin-top: 14px; }
+    .tm .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .tm select, .tm input[type=number] { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+    .tm .target { margin: 4px 0 16px; color: var(--muted); }
+    .tm .target b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+    /* Layar latihan: satu titik fokus, sisa waktu */
+    .tm .lari { text-align: center; padding: 8px 0 0; }
+    .tm .lari .sub { color: var(--muted); margin: 0; }
+    .tm .sisa { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: clamp(4rem, 17vw, 7.5rem); line-height: 1; margin: 6px 0 4px; font-variant-numeric: tabular-nums; color: var(--brand); }
+    .tm .sisa.habis { color: var(--warn); }
+    .tm .no { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 1.2rem; margin: 18px 0 2px; }
+    .tm .pace { margin: 4px auto 0; max-width: 46ch; color: var(--muted); min-height: 2.6em; }
+    .tm .soal-bar { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; max-width: 420px; margin: 12px auto 4px; }
+    .tm .soal-bar i { display: block; height: 100%; width: 0; background: var(--brand); }
+    .tm .soal-bar.lama i { background: var(--warn); }
+    .tm .soal-info { color: var(--muted); font-variant-numeric: tabular-nums; margin: 0; }
+    .tm .soal-info.lama { color: var(--warn); font-weight: 700; }
+    .tm .tombol { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+    .tm .tombol .btn { min-width: 150px; }
+
+    .tm .skor { display: flex; gap: 22px; flex-wrap: wrap; align-items: baseline; margin-top: 14px; }
+    .tm .skor div b { display: block; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 2rem; font-variant-numeric: tabular-nums; color: var(--brand); }
+    .tm .skor div span { color: var(--muted); font-size: .9rem; }
+    .tm .catatan { background: var(--brand-soft); border-radius: 14px; padding: 14px 16px; margin-top: 16px; }
+    .tm ul.plain { margin: 8px 0 0; padding-left: 20px; }
+    .tm table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .92rem; font-variant-numeric: tabular-nums; }
+    .tm th, .tm td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+    .tm th { color: var(--muted); font-weight: 600; }
+    .tm .aksi { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  </style>
+</head>
+<body>
+<div class="wrap tm">
+  <header class="top">
+    <a class="brand" href="./" aria-label="Kembali ke Tes Minat &amp; Bakat">
+      <span class="logo-pill"><img src="assets/logo-cerebrum.png" alt="Cerebrum" width="153" height="25"></span>
+    </a>
+    <a href="planner.html">← Jadwal belajar</a>
+  </header>
+
+  <main>
+    <div id="intro">
+      <p class="kicker">Timer latihan soal</p>
+      <h1 style="font-size:clamp(1.8rem,4.5vw,2.6rem);margin:0 0 10px">Latih kecepatan, bukan cuma ketepatan.</h1>
+      <p class="muted narrow">Soal dikerjakan di buku atau tryout-mu. Timer ini hanya menghitung sisa waktu dan lama tiap soal, lalu menunjukkan soal mana yang menahan kecepatanmu.</p>
+    </div>
+
+    <!-- SETUP -->
+    <section id="v-setup">
+      <form class="panel" id="f" novalidate>
+        <div class="row">
+          <div class="field"><label class="f" for="subtes">Subtes</label><select id="subtes"></select></div>
+          <div class="field"><label class="f" for="soal">Jumlah soal</label><input type="number" id="soal" min="1" max="200" inputmode="numeric"></div>
+          <div class="field"><label class="f" for="menit">Durasi (menit)</label><input type="number" id="menit" min="1" max="300" inputmode="numeric"></div>
+        </div>
+        <p class="target" id="target"></p>
+        <p class="error hidden" id="err" role="alert"></p>
+        <button class="btn" type="submit">Mulai latihan</button>
+      </form>
+
+      <h2>Riwayat latihanmu</h2>
+      <div id="riwayat"></div>
+    </section>
+
+    <!-- LATIHAN -->
+    <section id="v-lari" class="lari hidden" aria-label="Latihan berjalan">
+      <p class="sub" id="l-subtes"></p>
+      <div class="sisa" id="sisa" role="timer" aria-live="off">0:00</div>
+      <p class="sub">sisa waktu</p>
+      <p class="no" id="no"></p>
+      <div class="soal-bar" id="soal-bar" aria-hidden="true"><i id="soal-fill"></i></div>
+      <p class="soal-info" id="soal-info"></p>
+      <p class="pace" id="pace" role="status"></p>
+      <div class="tombol">
+        <button class="btn" type="button" id="lanjut">Soal berikutnya</button>
+        <button class="btn ghost" type="button" id="lewati">Lewati soal ini</button>
+        <button class="btn ghost" type="button" id="jeda">Jeda</button>
+        <button class="btn ghost" type="button" id="selesai">Selesai</button>
+      </div>
+    </section>
+
+    <!-- HASIL -->
+    <section id="v-hasil" class="hidden" aria-live="polite">
+      <h2 id="h-judul"></h2>
+      <div class="skor" id="h-skor"></div>
+      <div id="h-catatan"></div>
+      <div id="h-detail"></div>
+      <div class="aksi">
+        <button class="btn" type="button" id="ulang">Latihan lagi</button>
+        <a class="btn ghost" href="planner.html">Kembali ke jadwal</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Jumlah soal dan durasi bawaan mengikuti perkiraan struktur SNBT 2025. Ubah sesuai aturan terbaru di <a href="https://snpmb.id" target="_blank" rel="noopener">snpmb.id</a>. Soal yang lama dikerjakan ditandai jika melewati 1,5 kali waktu target, batas yang kami pilih sebagai panduan.</p>
+    <p class="copy">© <span id="yr"></span> Cerebrum</p>
+  </footer>
+</div>
+<script src="js/belajar-data.js"></script>
+<script src="js/waktu-logic.js"></script>
+<script src="js/timer.js"></script>
+</body>
+</html>
