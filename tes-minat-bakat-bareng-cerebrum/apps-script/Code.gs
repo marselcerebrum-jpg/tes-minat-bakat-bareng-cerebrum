@@ -35,7 +35,7 @@ var ISI_PENGATURAN = [
   ['wa_sales', '', 'Nomor WhatsApp tim sales untuk tombol konsultasi. Lebih dari satu? Pisahkan dengan koma. Peserta dibagi bergiliran secara otomatis.'],
   ['link_tryout', 'https://app.cerebrum.id', 'Link aplikasi atau web untuk tombol Tryout SNBT'],
   ['teks_tryout', 'Ikut Tryout SNBT 2027 GRATIS', 'Teks tombol tryout'],
-  ['link_strategi', '', 'Link menu Strategi Pemilihan Jurusan (menu baru). Kosong = langkahnya disembunyikan di halaman hasil.'],
+  ['link_strategi', '', 'Opsional. Link tombol Strategi Pemilihan Jurusan di halaman hasil. Kosong = memakai halaman bawaan (strategi.html).'],
   ['teks_referral', '', 'Teks ajakan di bagian "Ajak teman" pada halaman hasil, misalnya info hadiah referral. Kosongkan untuk teks bawaan.'],
   ['teks_konsultasi', '', 'Teks ajakan di kartu "Konsultasi gratis". Kosongkan untuk teks bawaan.']
 ];
