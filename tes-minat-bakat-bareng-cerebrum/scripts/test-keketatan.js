@@ -35,5 +35,23 @@ assert(/Makin longgar/.test(K.tren({ tahun: [{ t: 2021, pct: 5 }, { t: 2025, pct
 assert(/stabil/.test(K.tren({ tahun: [{ t: 2021, pct: 5 }, { t: 2025, pct: 6 }] })));
 assert(/belum cukup/.test(K.tren({ tahun: [{ t: 2021, pct: null }, { t: 2025, pct: 6 }] })));
 
-console.log("test-keketatan: lolos");
+
 assert(/1,45%/.test(K.tren({ tahun: [{ t: 2024, pct: 1.45 }, { t: 2025, pct: 1.56 }] })), "koma desimal");
+
+/* keStrategi: isi slot kosong, tambah pilihan 2, tolak ke-3 dan duplikat */
+const ugm = K.cari(D, { q: "kedokteran gadjah mada" }, "nama")[0];
+const ui = K.cari(D, { q: "kedokteran universitas indonesia" }, "nama")[0];
+const itb = K.cari(D, { q: "teknik sipil institut teknologi bandung" }, "nama")[0];
+let r = K.keStrategi(null, ugm);
+assert(r.ok && r.st.jalur === "SNBP" && r.st.pil.snbp[0].nama.startsWith("KEDOKTERAN, UNIVERSITAS GADJAH MADA"));
+assert.strictEqual(r.st.pil.snbp[0].k, ugm.kini.pct);
+assert.strictEqual(r.st.pil.snbp[0].ini, ugm.kuota);
+assert.strictEqual(r.st.pil.snbp[0].lalu, ugm.kini.dt);
+assert.deepStrictEqual(r.st.pil.snbt, [{ jenjang: "S1" }], "SNBT tidak disentuh");
+assert(!K.keStrategi(r.st, ugm).ok, "duplikat ditolak");
+r = K.keStrategi(r.st, ui); assert(r.ok && r.st.pil.snbp.length === 2 && /pilihan 2/.test(r.pesan));
+assert(!K.keStrategi(r.st, itb).ok && /penuh/.test(K.keStrategi(r.st, itb).pesan), "ke-3 ditolak");
+const lama = { jalur: "SNBT", pil: { snbp: [{ nama: "", k: "" }], snbt: [{ nama: "X" }] }, skor: "600" };
+r = K.keStrategi(lama, ugm); assert(r.ok && r.st.jalur === "SNBP" && r.st.skor === "600" && r.st.pil.snbp.length === 1 && r.st.pil.snbt[0].nama === "X");
+
+console.log("test-keketatan: lolos");

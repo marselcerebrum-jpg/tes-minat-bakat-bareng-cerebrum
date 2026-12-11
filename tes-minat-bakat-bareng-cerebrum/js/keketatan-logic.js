@@ -46,5 +46,24 @@
     return `Relatif stabil: ${f(a.pct)}% (${a.t}) dan ${f(z.pct)}% (${z.t}).`;
   };
 
+  /* Masukkan prodi ke state Strategi (localStorage tmb_strategi), jalur SNBP, maksimal 2 pilihan.
+     Kolom: nama, k (% diterima tahun terakhir), ini (kuota tahun ini), lalu (daya tampung tahun lalu). */
+  K.keStrategi = function (st, b) {
+    st = Object.assign({ jalur: "", pil: {}, skor: "" }, st || {});
+    st.pil = Object.assign({ snbp: [{}], snbt: [{ jenjang: "S1" }] }, st.pil);
+    const nama = (b.nama + ", " + b.ptn).slice(0, 80);
+    const daftar = st.pil.snbp;
+    if (daftar.some((v) => v.nama === nama)) return { ok: false, pesan: nama + " sudah ada di strategi SNBP-mu.", st };
+    let i = daftar.findIndex((v) => !(v.nama || "").trim() && (v.k === "" || v.k == null));
+    if (i < 0) {
+      if (daftar.length >= 2) return { ok: false, pesan: "Pilihan SNBP sudah penuh (maksimal 2). Hapus satu di halaman Strategi dulu.", st };
+      i = daftar.length;
+    }
+    const lalu = b.tahun[b.tahun.length - 1];
+    daftar[i] = Object.assign({}, daftar[i], { nama, k: b.kini.pct === null ? "" : b.kini.pct, ini: b.kuota, lalu: lalu.dt });
+    st.jalur = "SNBP";
+    return { ok: true, pesan: nama + " masuk sebagai pilihan " + (i + 1) + " di strategi SNBP-mu.", st };
+  };
+
   if (typeof module !== "undefined" && module.exports) module.exports = K; else root.KETAT = K;
 })(typeof window !== "undefined" ? window : globalThis);
