@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cek Keketatan Prodi dan PTN | Cerebrum</title>
+  <meta name="description" content="Cari program studi atau PTN, lihat daya tampung, peminat, dan persen diterima SNBP lima tahun terakhir.">
+  <meta name="theme-color" content="#8A1C1C">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .kk .filter { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: 14px; }
+    .kk .filter select { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+    .kk input[type=search] { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+    .kk .status { margin: 18px 0 6px; font-weight: 600; }
+    .kk .hasil { list-style: none; margin: 0; padding: 0; }
+    .kk .hasil > li { border-bottom: 1px solid var(--line); padding: 14px 2px; }
+    .kk .nama { font-family: "Montserrat", sans-serif; font-weight: 700; margin: 0; }
+    .kk .sub { color: var(--muted); font-size: .9rem; margin: 2px 0 8px; }
+    .kk .angka { margin: 0; }
+    .kk details { margin-top: 8px; }
+    .kk table { width: 100%; min-width: 0; border-collapse: collapse; font-variant-numeric: tabular-nums; margin-top: 8px; }
+    .kk th, .kk td { text-align: right; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+    .kk th:first-child, .kk td:first-child { text-align: left; }
+    .kk .catatan { background: var(--brand-soft); border-radius: 14px; padding: 14px 16px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+<div class="wrap kk">
+  <header class="top">
+    <a class="brand" href="./" aria-label="Kembali ke menu utama">
+      <span class="logo-pill"><img src="assets/logo-cerebrum.png" alt="Cerebrum" width="153" height="25"></span>
+    </a>
+    <a href="strategi.html">Strategi jurusan →</a>
+  </header>
+
+  <main>
+    <p class="kicker">Keketatan SNBP</p>
+    <h1 style="font-size:clamp(1.8rem,4.5vw,2.6rem);margin:0 0 10px">Seberapa ketat prodi incaranmu?</h1>
+    <p class="muted narrow">Cari program studi atau PTN. Kamu akan melihat daya tampung, jumlah peminat, dan persen diterima tiap tahun dari 2021 sampai 2025, dari 5.142 prodi di 146 PTN.</p>
+
+    <div class="panel" style="margin-top:18px">
+      <div class="field" style="margin:0"><label class="f" for="q">Nama prodi atau PTN</label><input type="search" id="q" placeholder="Contoh: kedokteran gadjah mada" autocomplete="off"></div>
+      <div class="filter">
+        <div><label class="f" for="jenjang">Jenjang</label><select id="jenjang"><option value="">Semua</option><option value="S">Sarjana</option><option value="ST">Sarjana Terapan</option><option value="D">Diploma Tiga</option></select></div>
+        <div><label class="f" for="jenis">Jenis PTN</label><select id="jenis"><option value="">Semua</option><option value="A">Akademik</option><option value="V">Vokasi</option><option value="P">PTKIN</option></select></div>
+        <div><label class="f" for="urut">Urutkan</label><select id="urut"><option value="nama">Nama prodi</option><option value="ketat">Paling ketat dulu</option><option value="longgar">Paling longgar dulu</option></select></div>
+      </div>
+    </div>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <ul class="hasil" id="hasil"></ul>
+    <button class="btn ghost hidden" id="lagi" type="button">Tampilkan lebih banyak</button>
+
+    <div class="catatan">
+      <p style="margin:0"><b>Cara membaca.</b> Persen diterima = daya tampung dibagi peminat pada tahun yang sama. Makin kecil, makin ketat. Pita (sangat ketat sampai lebih longgar) memakai panduan strategi SNBP di Cerebrum, bukan aturan resmi. Peminat terbaru yang tersedia di sini 2025, dan kuota 2026 hanya ditampilkan sebagai acuan. Data 2027 menyusul setelah SNPMB merilis informasi resmi.</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>Sumber: Portal SNPMB (snpmb.id), diperbarui 29 April 2026. Selalu cek data dan syarat terbaru di <a href="https://snpmb.id" target="_blank" rel="noopener">snpmb.id</a>. Persen diterima rendah bukan berarti pasti gagal, dan tinggi bukan jaminan lolos.</p>
+    <p class="copy">© <span id="yr"></span> Cerebrum</p>
+  </footer>
+</div>
+<script src="js/strategi-logic.js"></script>
+<script src="js/keketatan-data.js"></script>
+<script src="js/keketatan-logic.js"></script>
+<script src="js/keketatan.js"></script>
+</body>
+</html>

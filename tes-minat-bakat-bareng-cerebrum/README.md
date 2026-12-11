@@ -38,6 +38,7 @@ Pernyataan tes dan pemetaan rumpun prodi ke kode RIASEC adalah konten editorial 
 ```
 index.html               Halaman utama: menu semua fitur
 tes.html                Tes minat dan bakat (pendaftaran, tes, hasil)
+keketatan.html          Cek keketatan prodi dan PTN, riwayat 2021-2025 (data: js/keketatan-data.js, query: scripts/export-keketatan.sql)
 css/style.css            Tampilan (warna mengikuti logo Cerebrum)
 js/config.js             PENGATURAN: URL Apps Script, Instagram, teks persetujuan
 js/riasec.js             Tipe RIASEC, pernyataan tes, pemetaan rumpun prodi
