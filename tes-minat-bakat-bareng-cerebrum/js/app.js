@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const VERSI = "2026.10.14";
+  const VERSI = "2026.10.15";
   const $ = (id) => document.getElementById(id);
 
   /* ===== POKA-YOKE 1: file wajib harus terbaca, kalau tidak tampilkan pesan jelas ===== */
@@ -452,7 +452,22 @@
     if (state.ans.some((a) => !a)) { state.i = state.ans.findIndex((a) => !a); renderQ(); toast("Masih ada pertanyaan yang belum dijawab."); return; }
     state.selesai = true; simpanProgres();
     renderResult(); show("hasil");
+    kirimHasil();
   });
+
+  /* Hasil tes dikirim di latar supaya tersimpan di Sheet. Gagal pun tidak mengganggu peserta. */
+  async function kirimHasil() {
+    if (DEMO || !state.pesertaId || !state.hasil) return;
+    const { sc, code } = state.hasil;
+    const skor = {};
+    ORDER.forEach((t) => { skor[t] = Math.round(sc[t] * 100); });
+    try {
+      await apiPost({
+        action: "hasil", id: state.pesertaId, kode: code.join(""), skor,
+        jalur: state.jalur, atas: ranking(sc, "semua").slice(0, 3).map((r) => r.label)
+      });
+    } catch (e) { console.warn("[Tes Minat] Hasil belum terkirim:", e); }
+  }
 
   /* ========== 4. HASIL ========== */
   function holland(sc) { return [...ORDER].sort((a, b) => sc[b] - sc[a]).slice(0, 3); }
@@ -641,6 +656,8 @@
     const langkah = [{ id: "story", utama: true, judul: "Pamerin hasilmu", isi: "Bagikan ke Instagram Story & tag @cerebrum.id. Siapa tahu di-repost!" }];
     if (linkGrup) langkah.push({ id: "grup", judul: `Gabung Grup Pejuang PTN${labelKelompok}`, isi: "Info jadwal SNBP/SNBT, live class & latihan soal gratis bareng teman seperjuangan.",
       tombol: waLangsung ? "Gabung grup WhatsApp" : "Pilih & gabung grup", ikon: "👥", href: linkGrup });
+    if (p.link_strategi) langkah.push({ id: "strategi", judul: "Susun strategi pilihan jurusanmu", isi: `Urutkan pilihan sesuai peluang dan keketatan, mulai dari ${prodi1}.`,
+      tombol: "Buka Strategi Jurusan", ikon: "🧭", href: p.link_strategi });
     if (p.link_tryout) langkah.push({ id: "tryout", judul: "Ukur peluangmu", isi: `Nilaimu sudah cukup untuk ${prodi1}? Cek lewat tryout, gratis!`,
       tombol: p.teks_tryout || "Ikut Tryout GRATIS", ikon: "📝", href: p.link_tryout });
 

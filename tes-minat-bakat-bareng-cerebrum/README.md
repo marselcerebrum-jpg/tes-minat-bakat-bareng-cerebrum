@@ -6,7 +6,9 @@ Web tes minat berbasis teori RIASEC (Holland Code) yang merekomendasikan rumpun 
 
 - **Pop-up syarat di awal**: peserta wajib mengunggah screenshot bukti untuk setiap syarat. Daftar syarat diatur dari tab "Syarat" di Google Sheet.
 - **Data diri**: nama, nomor WhatsApp, dan asal sekolah (dengan pencarian dari tab "Sekolah"), plus centang persetujuan. Data dan bukti tersimpan otomatis ke Google Sheet dan Google Drive.
-- **Tes minat 18 pernyataan** dengan skala 1–5. Grafik baru muncul di halaman hasil.
+- **Tes minat 39 pernyataan** dengan skala 1–5. Grafik baru muncul di halaman hasil.
+- **Hasil tes tersimpan** di tab Peserta (kolom Jalur, Kode Holland, Skor R/I/A/S/E/C, Rumpun Teratas, Waktu Hasil). Dikirim otomatis setelah peserta membuka halaman hasil. Kolom dibuat sendiri saat data pertama masuk; tidak perlu menjalankan `setup` lagi.
+- **Menu Strategi Jurusan:** isi `link_strategi` di tab Pengaturan agar langkah "Susun strategi pilihan jurusanmu" muncul di halaman hasil. Kosong = disembunyikan.
 - **Hasil**: kode Holland tiga huruf, grafik segi enam, dan penjelasan tiap tipe.
 - **Bagikan ke Instagram Story**: gambar 1080×1920 bergaya Cerebrum, bisa langsung dibagikan dari HP atau diunduh.
 - **Rekomendasi prodi**: 46 rumpun prodi diurutkan berdasarkan kecocokan, lengkap dengan data resmi SNBP.

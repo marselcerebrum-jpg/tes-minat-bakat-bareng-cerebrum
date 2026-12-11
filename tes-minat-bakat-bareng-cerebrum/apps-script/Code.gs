@@ -35,6 +35,7 @@ var ISI_PENGATURAN = [
   ['wa_sales', '', 'Nomor WhatsApp tim sales untuk tombol konsultasi. Lebih dari satu? Pisahkan dengan koma. Peserta dibagi bergiliran secara otomatis.'],
   ['link_tryout', 'https://app.cerebrum.id', 'Link aplikasi atau web untuk tombol Tryout SNBT'],
   ['teks_tryout', 'Ikut Tryout SNBT 2027 GRATIS', 'Teks tombol tryout'],
+  ['link_strategi', '', 'Link menu Strategi Pemilihan Jurusan (menu baru). Kosong = langkahnya disembunyikan di halaman hasil.'],
   ['teks_referral', '', 'Teks ajakan di bagian "Ajak teman" pada halaman hasil, misalnya info hadiah referral. Kosongkan untuk teks bawaan.'],
   ['teks_konsultasi', '', 'Teks ajakan di kartu "Konsultasi gratis". Kosongkan untuk teks bawaan.']
 ];
@@ -145,6 +146,8 @@ function getPengaturan_() {
         });
       } else if (k === 'link_tryout') {
         out.link_tryout = /^https?:\/\//.test(v) ? v : 'https://' + v;
+      } else if (k === 'link_strategi') {
+        out.link_strategi = /^https?:\/\//.test(v) ? v : 'https://' + v;
       } else if (k === 'teks_tryout') {
         out.teks_tryout = v.slice(0, 60);
       } else if (k === 'teks_referral') {
@@ -188,6 +191,7 @@ function doPost(e) {
   var lock = LockService.getScriptLock();
   try {
     var d = JSON.parse(e.postData.contents);
+    if (d.action === 'hasil') return simpanHasil_(d, lock);
     if (d.action !== 'daftar') return json_({ ok: false, pesan: 'Aksi tidak dikenal.' });
 
     /* Poka-yoke anti-bot: kolom jebakan harus kosong */
@@ -254,6 +258,40 @@ function doPost(e) {
   } finally {
     try { lock.releaseLock(); } catch (x) {}
   }
+}
+
+/* ---------- POST: hasil tes (dikirim setelah peserta melihat hasil) ----------
+   Menimpa kolom hasil pada baris peserta yang sama, jadi aman dikirim berulang. */
+var TIPE_RIASEC = ['R', 'I', 'A', 'S', 'E', 'C'];
+function simpanHasil_(d, lock) {
+  var id = String(d.id || '').toUpperCase().trim();
+  if (!POLA_ID.test(id)) return json_({ ok: false, pesan: 'ID peserta tidak valid.' });
+  var kode = String(d.kode || '').toUpperCase();
+  if (!/^[RIASEC]{3}$/.test(kode)) return json_({ ok: false, pesan: 'Kode hasil tidak valid.' });
+  var skor = d.skor || {};
+  var isi = { 'Kode Holland': kode };
+  for (var i = 0; i < TIPE_RIASEC.length; i++) {
+    var v = Number(skor[TIPE_RIASEC[i]]);
+    if (!(v >= 0 && v <= 100)) return json_({ ok: false, pesan: 'Skor tidak valid.' });
+    isi['Skor ' + TIPE_RIASEC[i]] = Math.round(v);
+  }
+  var jalur = String(d.jalur || '');
+  isi['Jalur'] = /^(SNBP|SNBT|Belum tahu)$/.test(jalur) ? jalur : '';
+  var atas = Array.isArray(d.atas) ? d.atas.slice(0, 3).map(function (s) { return aman_(String(s).slice(0, 80)); }) : [];
+  isi['Rumpun Teratas'] = atas.join(' | ');
+  isi['Waktu Hasil'] = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss');
+
+  lock.waitLock(20000);
+  var r = cariBarisById_(id);
+  if (!r) return json_({ ok: false, pesan: 'Peserta tidak ditemukan.' });
+  var sh = SpreadsheetApp.getActive().getSheetByName(SHEET_PESERTA);
+  var header = headerPeserta_(sh);
+  Object.keys(isi).forEach(function (k) {
+    var c = header.indexOf(k);
+    if (c < 0) { c = header.length; header.push(k); sh.getRange(1, c + 1).setValue(k).setFontWeight('bold'); }
+    sh.getRange(r.baris, c + 1).setValue(isi[k]);
+  });
+  return json_({ ok: true });
 }
 
 /* ---------- Helpers ---------- */
