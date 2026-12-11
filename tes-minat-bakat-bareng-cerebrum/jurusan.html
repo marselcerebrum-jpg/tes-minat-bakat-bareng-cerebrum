@@ -28,6 +28,9 @@
     .jm .t-perlu { color: var(--warn); font-weight: 700; }
     .jm summary { margin-top: 14px; font-weight: 600; }
     .jm ul.plain { margin: 8px 0 0; padding-left: 20px; }
+    .jm .gb { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-top: 10px; }
+    .jm .gb b { font-family: "Montserrat", sans-serif; }
+    .jm .gb p { margin: 4px 0 0; font-size: .9rem; }
     .jm .catatan { background: var(--brand-soft); border-radius: 14px; padding: 14px 16px; margin-top: 18px; }
   </style>
 </head>
@@ -57,13 +60,15 @@
     </form>
 
     <section id="hasil" class="hidden" aria-live="polite">
-      <h2>Kelompok jurusan yang paling nyambung</h2>
+      <h2>Minatmu dan nilaimu</h2>
+      <div id="h-gabung"></div>
+      <h2>Semua kelompok jurusan, dari yang paling nyambung</h2>
       <div class="scroll-x" id="h-atas"></div>
       <details id="h-sisa-wrap"><summary id="h-sisa-judul"></summary><div class="scroll-x" id="h-sisa"></div></details>
       <details id="h-belum-wrap"><summary id="h-belum-judul"></summary><ul class="plain" id="h-belum"></ul></details>
       <p class="muted" id="h-khusus"></p>
       <div class="catatan">
-        <p style="margin:0 0 8px"><b>Cara membaca:</b> ini rata-rata nilai mapel pendukung yang kamu isi, bukan nilai resmi seleksi. Tiap PTN menentukan komposisi dan bobotnya sendiri. Ambang 87 dan 90 mengikuti panduan strategi SNBP, bukan aturan resmi. Nama jurusan di PTN bisa masuk kelompok yang berbeda dari tebakanmu, jadi cek kelompoknya di dokumen asli.</p>
+        <p style="margin:0 0 8px"><b>Cara membaca:</b> ini rata-rata nilai mapel pendukung yang kamu isi, bukan nilai resmi seleksi. Tiap PTN menentukan komposisi dan bobotnya sendiri. Ambang 87 dan 90 mengikuti panduan strategi SNBP, bukan aturan resmi. Pemetaan minat ke kelompok adalah perkiraan kami, bukan bagian dokumen. Nama jurusan di PTN bisa masuk kelompok yang berbeda dari tebakanmu, jadi cek kelompoknya di dokumen asli.</p>
         <p style="margin:0">Sumber: <a href="" id="h-sumber" target="_blank" rel="noopener"></a>. Lanjut ke <a href="strategi.html">Strategi Jurusan</a> untuk menyusun urutan pilihan.</p>
       </div>
     </section>
@@ -74,6 +79,7 @@
     <p class="copy">© <span id="yr"></span> Cerebrum</p>
   </footer>
 </div>
+<script src="js/riasec.js"></script>
 <script src="js/mapel-data.js"></script>
 <script src="js/mapel-logic.js"></script>
 <script src="js/jurusan.js"></script>

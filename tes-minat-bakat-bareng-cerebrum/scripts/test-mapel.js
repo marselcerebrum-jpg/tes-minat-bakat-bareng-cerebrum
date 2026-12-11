@@ -33,4 +33,12 @@ assert.deepStrictEqual(r.khusus.map((k) => k.no), [32]);
 assert.strictEqual(r.dinilai.length + r.belum.length + r.khusus.length, 59, "semua kelompok terhitung sekali");
 assert.strictEqual(M.cocok({}, D.KELOMPOK).dinilai.length, 0, "tanpa nilai tidak ada yang dinilai");
 assert.strictEqual(M.tingkat(86.9), "perlu"); assert.strictEqual(M.tingkat(87), "kompetitif"); assert.strictEqual(M.tingkat(90), "kuat");
+// Gabungan dengan tes minat
+const RI = { kedokteran: { label: "Kedokteran" }, informatika: { label: "Informatika & Ilmu Komputer" }, pgsd: { label: "Pendidikan Guru SD" } };
+Object.keys(D.RUMPUN).forEach((k) => D.RUMPUN[k].forEach((n) => assert.ok(n >= 1 && n <= 59, k)));
+const gb = M.gabung({ biologi: 92, kimia: 86 }, ["Kedokteran", "Informatika & Ilmu Komputer", "Pendidikan Guru SD", "Tak dikenal"], RI, D.RUMPUN, D.KELOMPOK);
+assert.strictEqual(gb[0].skor, 89); assert.strictEqual(gb[0].tingkat, "kompetitif");
+assert.strictEqual(gb[1].skor, null); assert.deepStrictEqual(gb[1].perlu, ["Matematika Tingkat Lanjut"]);
+assert.strictEqual(gb[2].skor, null); assert.strictEqual(gb[2].perlu.length, 1, "Pendidikan: mengikuti prodi");
+assert.deepStrictEqual(gb[3].kelompok, [], "label tak dikenal tidak membuat galat");
 console.log("mapel-logic: semua uji lolos");

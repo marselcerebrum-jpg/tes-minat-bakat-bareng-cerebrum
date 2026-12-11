@@ -34,5 +34,18 @@
     return { dinilai, belum, khusus };
   };
 
+  /* atas: label rumpun hasil tes minat; rumpun: riasec.rumpun; peta: MAPEL_DATA.RUMPUN.
+     Tiap rumpun menunjuk ke kelompok Kepmen; hasilnya skor (atau null bila mapelnya belum diisi) per rumpun. */
+  M.gabung = function (nilai, atas, rumpun, peta, kelompok) {
+    return (atas || []).map((label) => {
+      const kunci = Object.keys(rumpun).find((k) => rumpun[k].label === label);
+      const nos = (kunci && peta[kunci]) || [];
+      const r = M.cocok(nilai, kelompok.filter((k) => nos.includes(k.no)));
+      const terbaik = r.dinilai[0] || null;
+      return { label, kelompok: nos.map((n) => kelompok[n - 1]), skor: terbaik ? terbaik.skor : null, tingkat: terbaik ? terbaik.tingkat : null,
+        perlu: r.belum.concat(r.khusus).map((k) => k.teks) };
+    });
+  };
+
   if (typeof module !== "undefined" && module.exports) module.exports = M; else root.MAPEL = M;
 })(typeof window !== "undefined" ? window : globalThis);
