@@ -194,6 +194,7 @@ function doPost(e) {
     if (d.action === 'hasil') return simpanHasil_(d, lock);
     if (d.action === 'strategi') return simpanStrategi_(d, lock);
     if (d.action === 'bk') return bkLihat_(d);
+    if (d.action === 'izin') return cabutIzin_(d, lock);
     if (d.action !== 'daftar') return json_({ ok: false, pesan: 'Aksi tidak dikenal.' });
 
     /* Poka-yoke anti-bot: kolom jebakan harus kosong */
@@ -301,6 +302,15 @@ function simpanStrategi_(d, lock) {
     'Strategi Pilihan': pilihan.map(function (s, i) { return (i + 1) + '. ' + s; }).join('\n'),
     'Strategi Diperbarui': Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss')
   }, lock);
+}
+
+/* ---------- POST: siswa mencabut izin guru BK ----------
+   Hanya arah "cabut" yang ada: ID peserta bukan rahasia kuat, jadi tidak boleh dipakai untuk membuka izin. */
+function cabutIzin_(d, lock) {
+  var id = String(d.id || '').toUpperCase().trim();
+  if (!POLA_ID.test(id)) return json_({ ok: false, pesan: 'ID peserta tidak valid.' });
+  if (d.izin !== false) return json_({ ok: false, pesan: 'Hanya pencabutan izin yang didukung.' });
+  return tulisKolom_(id, { 'Izin Guru BK': 'Tidak', 'Izin Dicabut': Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss') }, lock);
 }
 
 /* ---------- POST: guru BK melihat siswa sekolahnya (NPSN + PIN) ----------
