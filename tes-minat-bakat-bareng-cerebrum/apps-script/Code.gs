@@ -193,8 +193,6 @@ function doPost(e) {
     var d = JSON.parse(e.postData.contents);
     if (d.action === 'hasil') return simpanHasil_(d, lock);
     if (d.action === 'strategi') return simpanStrategi_(d, lock);
-    if (d.action === 'bk') return bkLihat_(d);
-    if (d.action === 'izin') return cabutIzin_(d, lock);
     if (d.action !== 'daftar') return json_({ ok: false, pesan: 'Aksi tidak dikenal.' });
 
     /* Poka-yoke anti-bot: kolom jebakan harus kosong */
@@ -251,7 +249,6 @@ function doPost(e) {
       'Asal Sekolah': aman_(sekolah),
       'NPSN': aman_(String(d.npsn || '')),
       'Persetujuan': 'Ya',
-      'Izin Guru BK': d.izinBk === true ? 'Ya' : 'Tidak',
       'Bukti Syarat': links.join('\n')
     });
     if (idem) cache.put('idem_' + idem, id, 21600);
@@ -302,63 +299,6 @@ function simpanStrategi_(d, lock) {
     'Strategi Pilihan': pilihan.map(function (s, i) { return (i + 1) + '. ' + s; }).join('\n'),
     'Strategi Diperbarui': Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss')
   }, lock);
-}
-
-/* ---------- POST: siswa mencabut izin guru BK ----------
-   Hanya arah "cabut" yang ada: ID peserta bukan rahasia kuat, jadi tidak boleh dipakai untuk membuka izin. */
-function cabutIzin_(d, lock) {
-  var id = String(d.id || '').toUpperCase().trim();
-  if (!POLA_ID.test(id)) return json_({ ok: false, pesan: 'ID peserta tidak valid.' });
-  if (d.izin !== false) return json_({ ok: false, pesan: 'Hanya pencabutan izin yang didukung.' });
-  return tulisKolom_(id, { 'Izin Guru BK': 'Tidak', 'Izin Dicabut': Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss') }, lock);
-}
-
-/* ---------- POST: guru BK melihat siswa sekolahnya (NPSN + PIN) ----------
-   PIN diisi manual di tab Sekolah, kolom "PIN BK". Yang tampil hanya siswa dengan "Izin Guru BK" = Ya,
-   tanpa nomor WhatsApp dan tanpa tautan bukti. PIN dikirim lewat POST (bukan URL). */
-var BK_MAKS_GAGAL = 5, BK_KUNCI_DETIK = 900;
-function bkLihat_(d) {
-  var npsn = String(d.npsn || '').trim(), pin = String(d.pin || '').trim();
-  if (!/^\d{8}$/.test(npsn) || !pin) return json_({ ok: false, pesan: 'Isi NPSN (8 angka) dan PIN.' });
-  var cache = CacheService.getScriptCache(), kunci = 'bk_gagal_' + npsn;
-  var gagal = Number(cache.get(kunci) || 0);
-  if (gagal >= BK_MAKS_GAGAL) return json_({ ok: false, pesan: 'Terlalu banyak percobaan. Coba lagi 15 menit lagi.' });
-  var namaSekolah = bkCekPin_(npsn, pin);
-  if (namaSekolah === null) { cache.put(kunci, String(gagal + 1), BK_KUNCI_DETIK); return json_({ ok: false, pesan: 'NPSN atau PIN salah.' }); }
-  cache.remove(kunci);
-
-  var sh = SpreadsheetApp.getActive().getSheetByName(SHEET_PESERTA);
-  var siswa = [], total = 0;
-  if (sh && sh.getLastRow() > 1) {
-    var h = headerPeserta_(sh), data = sh.getRange(2, 1, sh.getLastRow() - 1, h.length).getDisplayValues();
-    var ambil = function (r, n) { var i = h.indexOf(n); return i < 0 ? '' : String(r[i]); };
-    data.forEach(function (r) {
-      if (ambil(r, 'NPSN') !== npsn) return;
-      total++;
-      if (ambil(r, 'Izin Guru BK') !== 'Ya') return;
-      siswa.push({ nama: ambil(r, 'Nama'), daftar: ambil(r, 'Waktu Daftar'), jalur: ambil(r, 'Jalur'), kode: ambil(r, 'Kode Holland'),
-        atas: ambil(r, 'Rumpun Teratas'), stratJalur: ambil(r, 'Strategi Jalur'), posisi: ambil(r, 'Strategi Posisi'),
-        pilihan: ambil(r, 'Strategi Pilihan'), diperbarui: ambil(r, 'Strategi Diperbarui') });
-    });
-  }
-  return json_({ ok: true, sekolah: namaSekolah, total: total, siswa: siswa });
-}
-
-/* Mengembalikan nama sekolah bila NPSN + PIN cocok, selain itu null. PIN kosong = akses guru BK belum dibuka. */
-function bkCekPin_(npsn, pin) {
-  var sh = SpreadsheetApp.getActive().getSheetByName(SHEET_SEKOLAH);
-  if (!sh || sh.getLastRow() < 2) return null;
-  var h = sh.getRange(1, 1, 1, Math.max(1, sh.getLastColumn())).getValues()[0].map(String);
-  var cN = h.indexOf('NPSN'), cP = h.indexOf('PIN BK'), cNama = h.indexOf('Nama Sekolah');
-  if (cN < 0 || cP < 0) return null;
-  var data = sh.getRange(2, 1, sh.getLastRow() - 1, h.length).getDisplayValues();
-  for (var i = 0; i < data.length; i++) {
-    if (String(data[i][cN]).trim() === npsn) {
-      var p = String(data[i][cP]).trim();
-      return p && p === pin ? (String(data[i][cNama] || '') || npsn) : null;
-    }
-  }
-  return null;
 }
 
 /* Menimpa kolom (berdasarkan nama) pada baris peserta; kolom baru dibuat otomatis */
