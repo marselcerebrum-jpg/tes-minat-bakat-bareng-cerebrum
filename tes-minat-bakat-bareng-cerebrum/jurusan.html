@@ -31,13 +31,17 @@
     .jm .gb { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-top: 10px; }
     .jm .gb b { font-family: "Montserrat", sans-serif; }
     .jm .gb p { margin: 4px 0 0; font-size: .9rem; }
+    .jm .tips { margin-top: 18px; }
+    .jm .tips summary { margin: 0; font-family: "Montserrat", sans-serif; font-weight: 700; }
+    .jm .tips ol { margin: 10px 0 0; padding-left: 22px; max-width: 70ch; }
+    .jm .tips li { margin: 0 0 10px; }
     .jm .catatan { background: var(--brand-soft); border-radius: 14px; padding: 14px 16px; margin-top: 18px; }
   </style>
 </head>
 <body>
 <div class="wrap jm">
   <header class="top">
-    <a class="brand" href="./" aria-label="Kembali ke Tes Minat &amp; Bakat">
+    <a class="brand" href="./" aria-label="Kembali ke menu utama">
       <span class="logo-pill"><img src="assets/logo-cerebrum.png" alt="Cerebrum" width="153" height="25"></span>
     </a>
     <a href="strategi.html">Strategi jurusan →</a>
@@ -47,6 +51,18 @@
     <p class="kicker">Jurusan dari nilai rapor</p>
     <h1 style="font-size:clamp(1.8rem,4.5vw,2.6rem);margin:0 0 10px">Nilaimu paling nyambung ke jurusan apa?</h1>
     <p class="muted narrow">Di SNBP, mata pelajaran pendukung tiap jurusan punya bobot paling besar. Isi nilai rapor rata-rata untuk mapel yang kamu punya, lalu lihat kelompok jurusan yang mapel pendukungnya paling kuat di nilaimu. Kosongkan mapel yang tidak kamu ambil. Siswa SMK belum didukung.</p>
+
+    <details class="tips" open>
+      <summary>Tips memilih jurusan</summary>
+      <ol>
+        <li><b>Mulai dari minat, lalu cek nilai.</b> Jurusan yang kamu suka tapi mapel pendukungnya lemah masih bisa dikejar, tapi kamu perlu tahu jaraknya sejak awal. <a href="tes.html">Ikut tes minat</a> kalau belum.</li>
+        <li><b>Perhatikan mapel pendukung.</b> Menurut panduan strategi SNBP, dua mapel pendukung jurusan punya pengaruh paling besar pada penilaian rapor. Tabel di bawah memakai daftar resmi Kepmen 102/M/2025.</li>
+        <li><b>Hati-hati lintas jurusan.</b> Memilih jurusan yang mapel pendukungnya jauh dari mapel kuatmu menaikkan risiko di SNBP.</li>
+        <li><b>Lihat keketatan, bukan hanya gengsi.</b> Bandingkan peminat dengan daya tampung di <a href="strategi.html">Strategi Jurusan</a>.</li>
+        <li><b>Siapkan pilihan cadangan.</b> SNBP maksimal dua program studi, dan bila memilih dua, yang kedua harus di provinsi yang sama dengan sekolahmu. Pikirkan SNBT sebagai jalur cadangan yang serius.</li>
+        <li><b>Cek aturan terbaru.</b> Syarat dan jadwal bisa berubah tiap tahun. Rujukannya <a href="https://snpmb.id" target="_blank" rel="noopener">snpmb.id</a>.</li>
+      </ol>
+    </details>
 
     <form class="panel" id="f" novalidate style="margin-top:18px">
       <div class="field"><label class="f" for="kur">Kurikulum dan peminatanmu</label><select id="kur"><option value="merdeka">Kurikulum Merdeka</option><option value="ipa">Kurikulum 2013, IPA</option><option value="ips">Kurikulum 2013, IPS</option><option value="bahasa">Kurikulum 2013, Bahasa</option></select></div>

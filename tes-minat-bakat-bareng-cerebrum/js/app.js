@@ -37,7 +37,7 @@
 
   /* ===== POKA-YOKE 3: semua file harus versi yang sama ===== */
   const versiFile = {
-    "index.html": (document.querySelector('meta[name="tmb-versi"]') || {}).content || "lama",
+    "tes.html": (document.querySelector('meta[name="tmb-versi"]') || {}).content || "lama",
     "riasec.js": R.versi || "lama",
     "data-snbp.js": (D.meta && D.meta.versi) || "lama",
     "story.js": window.STORY_VERSI || "lama",
@@ -747,8 +747,8 @@
     return r && POLA_ID.test(r.id) && r.id !== state.pesertaId ? r.id : "";
   }
   function linkAjak() {
-    const dasar = (CFG.SITE_URL ? (/^https?:/.test(CFG.SITE_URL) ? CFG.SITE_URL : "https://" + CFG.SITE_URL) : location.origin + location.pathname).replace(/\/$/, "");
-    return state.pesertaId && POLA_ID.test(state.pesertaId) ? `${dasar}/?ref=${state.pesertaId}` : `${dasar}/`;
+    const dasar = (CFG.SITE_URL ? (/^https?:/.test(CFG.SITE_URL) ? CFG.SITE_URL : "https://" + CFG.SITE_URL) : location.origin + location.pathname.replace(/[^/]*$/, "")).replace(/\/$/, "");
+    return state.pesertaId && POLA_ID.test(state.pesertaId) ? `${dasar}/tes.html?ref=${state.pesertaId}` : `${dasar}/tes.html`;
   }
   const EMOJI = { R: "🔧", I: "🔬", A: "🎨", S: "🤝", E: "📣", C: "📊" };
 

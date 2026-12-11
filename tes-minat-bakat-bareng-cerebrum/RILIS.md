@@ -74,4 +74,4 @@ Pemetaan di `js/mapel-data.js` (`RUMPUN`) adalah perkiraan editorial, bukan dari
 | Pariwisata | Pariwisata (no. 50) |  |
 ## Cek setelah rilis
 
-- Daftar lewat `index.html`, selesaikan tes, buka `strategi.html`, `jurusan.html`, `orangtua.html`.
+- Buka halaman utama (menu), pilih Tes Minat & Bakat, daftar, selesaikan tes, buka `strategi.html`, `jurusan.html`, `orangtua.html`.
