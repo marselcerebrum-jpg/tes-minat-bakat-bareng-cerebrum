@@ -19,15 +19,16 @@
     return { kode: r[0], nama: r[1], ptn: D.ptn[r[2]] || r[2], jenjang: D.jenjang[r[3]] || r[3], jenis: D.jenis[r[4]] || r[4], kuota: r[5], tahun, kini: tahun[tahun.length - 1] };
   };
 
-  /* Cari: setiap kata di q harus ada di nama prodi atau nama PTN. */
+  /* Cari. q boleh berisi beberapa alternatif dipisah "|". Tiap alternatif: setiap kata harus ada di nama
+     prodi atau nama PTN (f.namaSaja: hanya nama prodi); diawali "=" berarti nama prodi harus persis sama. */
   K.cari = function (D, f, urut) {
-    const kata = String((f && f.q) || "").toLowerCase().split(/\s+/).filter(Boolean);
+    const alt = String((f && f.q) || "").toLowerCase().split("|").map((a) => a.trim()).map((a) => (a[0] === "=" ? { persis: a.slice(1).trim() } : { kata: a.split(/\s+/).filter(Boolean) }));
     const out = [];
     for (const r of D.prodi) {
       if (f.jenjang && r[3] !== f.jenjang) continue;
       if (f.jenis && r[4] !== f.jenis) continue;
-      const hay = (r[1] + " " + (D.ptn[r[2]] || "")).toLowerCase();
-      if (kata.every((w) => hay.includes(w))) out.push(K.baris(r, D));
+      const nama = r[1].toLowerCase(), hay = f.namaSaja ? nama : nama + " " + (D.ptn[r[2]] || "").toLowerCase();
+      if (alt.some((a) => (a.persis !== undefined ? nama === a.persis : a.kata.every((w) => hay.includes(w))))) out.push(K.baris(r, D));
     }
     const nilai = (b) => (b.kini.pct === null ? 1e9 : b.kini.pct);
     if (urut === "ketat") out.sort((a, b) => nilai(a) - nilai(b));
@@ -44,6 +45,17 @@
     if (s <= -2) return `Makin ketat: persen diterima turun dari ${f(a.pct)}% (${a.t}) ke ${f(z.pct)}% (${z.t}).`;
     if (s >= 2) return `Makin longgar: persen diterima naik dari ${f(a.pct)}% (${a.t}) ke ${f(z.pct)}% (${z.t}).`;
     return `Relatif stabil: ${f(a.pct)}% (${a.t}) dan ${f(z.pct)}% (${z.t}).`;
+  };
+
+  /* Kata pencarian per rumpun hasil tes minat (kunci = kunci di js/riasec.js). Yang tidak ada di sini memakai labelnya. */
+  K.RUMPUN_Q = {
+    kedokteran: "=kedokteran|=pendidikan dokter", informatika: "informatika|ilmu komputer|teknik komputer", elektro: "teknik elektro|telekomunikasi",
+    kelautan: "kelautan|perikanan", statistika: "statistika|sains data", sains: "=biologi|=kimia|=fisika", desain: "desain", seni: "seni|musik|film|televisi",
+    pgsd: "guru sekolah dasar", sastra_indo: "sastra indonesia", olahraga: "jasmani|olahraga", bisnis_digital: "bisnis digital|kewirausahaan",
+    politik: "ilmu politik|ilmu pemerintahan", sisfo: "sistem informasi", ekonomi: "ilmu ekonomi|ekonomi pembangunan"
+  };
+  K.tautan = function (kunci, label) {
+    return "keketatan.html?p=1&q=" + encodeURIComponent(K.RUMPUN_Q[kunci] || label);
   };
 
   K.byKode = function (D, kode) {
