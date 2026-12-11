@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Peta Subtes &amp; Roadmap Belajar SNBT | Cerebrum</title>
+  <meta name="description" content="Tahu subtes UTBK-SNBT mana yang harus dikejar dulu dan topik apa yang dipelajari lebih dulu.">
+  <meta name="theme-color" content="#8A1C1C">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .bl h2 { font-size: 1.3rem; margin: 28px 0 8px; }
+    .bl .panel { margin-top: 14px; }
+    .bl .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .bl input[type=number] { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+    .bl ul.daftar { list-style: none; padding: 0; margin: 12px 0 0; }
+    .bl .sub { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; background: var(--surface); }
+    .bl .sub b { font-size: .98rem; } .bl .sub small { color: var(--muted); }
+    .bl .bar { grid-column: 1 / -1; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+    .bl .bar i { display: block; height: 100%; background: var(--brand); }
+    .bl .tag { font-size: .78rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; align-self: start; }
+    .bl .fokus { background: var(--brand); color: var(--on-brand); } .bl .perkuat { background: var(--brand-soft); color: var(--brand); } .bl .jaga { background: var(--ok-soft); color: var(--ok); }
+    .bl .vonis { font-weight: 700; padding: 14px; border-radius: 14px; margin-top: 12px; background: var(--brand-soft); }
+    .bl .tahap h3 { margin: 22px 0 8px; font-size: 1.05rem; }
+    .bl .topik { padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; background: var(--surface); }
+    .bl .topik.kuat { opacity: .65; }
+    .bl .topik small { display: block; color: var(--muted); margin: 2px 0 8px; }
+    .bl .topik .meta { font-size: .8rem; color: var(--muted); }
+    .bl .status { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .bl .aksi { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  </style>
+</head>
+<body>
+<div class="wrap bl">
+  <header class="top">
+    <a class="brand" href="./" aria-label="Kembali ke Tes Minat &amp; Bakat">
+      <span class="logo-pill"><img src="assets/logo-cerebrum.png" alt="Cerebrum" width="153" height="25"></span>
+    </a>
+    <a href="strategi.html">← Strategi jurusan</a>
+  </header>
+
+  <main>
+    <p class="kicker">Peta Subtes &amp; Roadmap Belajar SNBT</p>
+    <h1 style="font-size:clamp(1.8rem,4.5vw,2.6rem);margin:0 0 10px">Belajar dari yang paling berpengaruh.</h1>
+    <p class="muted narrow">SNBT menilai dari rata-rata 7 subtes yang sama untuk semua jurusan. Jadi fokusnya bukan "subtes khusus jurusan", melainkan subtes yang paling jauh dari target skormu. Masukkan skor tryout terakhirmu per subtes (rata-rata beberapa tryout lebih baik).</p>
+
+    <form class="panel" id="f" novalidate>
+      <div class="field"><label class="f" for="target">Target skor rata-rata</label>
+        <input type="number" id="target" min="200" max="1000" inputmode="numeric" placeholder="mis. 650" required>
+        <p class="hint">Lihat zona skormu di <a href="strategi.html">Strategi Jurusan</a>.</p></div>
+      <div class="row" id="skor"></div>
+      <p class="error hidden" id="err" role="alert"></p>
+      <button class="btn" type="submit">Buat peta dan roadmap</button>
+    </form>
+
+    <section id="hasil" class="hidden">
+      <h2>1. Peta subtes prioritas</h2>
+      <div class="vonis" id="vonis"></div>
+      <ul class="daftar" id="peta"></ul>
+
+      <h2>2. Roadmap belajar</h2>
+      <p class="muted narrow">Urut dari topik yang paling berpengaruh dan paling kamu butuhkan. Tandai penguasaanmu; topik yang sudah kuat turun ke "boleh terakhir".</p>
+      <div id="roadmap"></div>
+      <div class="aksi"><button class="btn ghost" type="button" id="salin">Salin roadmap</button></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Daftar topik dan bobot dampak adalah penilaian editorial tim Cerebrum (draf), bukan data resmi SNPMB. Skor per subtes mengikuti hasil tryout yang kamu masukkan, jadi akurasinya mengikuti kualitas tryout itu.</p>
+    <p class="copy">© <span id="yr"></span> Cerebrum</p>
+  </footer>
+</div>
+<script src="js/belajar-data.js"></script>
+<script src="js/belajar-logic.js"></script>
+<script src="js/belajar.js"></script>
+</body>
+</html>
