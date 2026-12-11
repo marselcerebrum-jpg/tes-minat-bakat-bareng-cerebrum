@@ -1,0 +1,39 @@
+const assert = require("assert");
+const K = require("../js/keketatan-logic.js");
+global.window = global; require("../js/keketatan-data.js");
+const D = window.KETAT_DATA;
+
+assert.strictEqual(D.prodi.length, 5142);
+assert.strictEqual(Object.keys(D.ptn).length, 146);
+assert.strictEqual(D.prodi.reduce((s, r) => s + r[5], 0), 189017, "total daya tampung 2026 = paparan resmi");
+assert(D.prodi.every((r) => r.length === 16 && D.ptn[r[2]] && D.jenjang[r[3]] && D.jenis[r[4]]), "format baris");
+
+assert.strictEqual(K.pct(391, 55), 14.07);
+assert.strictEqual(K.pct(0, 10), null);
+assert.strictEqual(K.pct(10, 50), 100);
+assert.strictEqual(K.pita(5), "Sangat ketat");
+assert.strictEqual(K.pita(15), "Sedang");
+assert.strictEqual(K.pita(15.01), "Lebih longgar");
+assert.strictEqual(K.pita(null), "Belum ada data");
+
+/* Prodi pertama di data = Pendidikan Dokter Hewan USK: 2021 peminat 391, kuota 55 */
+const b = K.baris(D.prodi[0], D);
+assert.strictEqual(b.nama, "PENDIDIKAN DOKTER HEWAN");
+assert.strictEqual(b.ptn, "UNIVERSITAS SYIAH KUALA");
+assert.strictEqual(b.tahun[0].pct, 14.07);
+assert.strictEqual(b.tahun.length, 5);
+
+const kedok = K.cari(D, { q: "kedokteran universitas indonesia" }, "ketat");
+assert(kedok.length > 0 && kedok.every((x) => /KEDOKTERAN/.test(x.nama) && /INDONESIA/.test(x.ptn)), "cari multi-kata");
+for (let i = 1; i < kedok.length; i++) assert((kedok[i - 1].kini.pct ?? 1e9) <= (kedok[i].kini.pct ?? 1e9), "urut ketat");
+assert.strictEqual(K.cari(D, { q: "" }, "nama").length, 5142);
+assert(K.cari(D, { q: "", jenjang: "D" }, "nama").every((x) => x.jenjang === "Diploma Tiga"));
+assert.strictEqual(K.cari(D, { q: "zzzzqx" }, "nama").length, 0);
+
+assert(/Makin ketat/.test(K.tren({ tahun: [{ t: 2021, pct: 20 }, { t: 2025, pct: 10 }] })));
+assert(/Makin longgar/.test(K.tren({ tahun: [{ t: 2021, pct: 5 }, { t: 2025, pct: 9 }] })));
+assert(/stabil/.test(K.tren({ tahun: [{ t: 2021, pct: 5 }, { t: 2025, pct: 6 }] })));
+assert(/belum cukup/.test(K.tren({ tahun: [{ t: 2021, pct: null }, { t: 2025, pct: 6 }] })));
+
+console.log("test-keketatan: lolos");
+assert(/1,45%/.test(K.tren({ tahun: [{ t: 2024, pct: 1.45 }, { t: 2025, pct: 1.56 }] })), "koma desimal");
