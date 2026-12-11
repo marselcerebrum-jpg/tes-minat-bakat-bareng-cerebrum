@@ -1,0 +1,36 @@
+// Jalankan: node scripts/test-mapel.js
+const assert = require("assert"), D = require("../js/mapel-data.js"), M = require("../js/mapel-logic.js");
+
+// Data: 59 kelompok berurutan, semua id mapel dikenal, hanya baris 32 yang tanpa mapel
+assert.strictEqual(D.KELOMPOK.length, 59);
+D.KELOMPOK.forEach((k, i) => assert.strictEqual(k.no, i + 1));
+const id = new Set(D.MAPEL.map((m) => m.id));
+D.KELOMPOK.forEach((k) => k.opsi.forEach((o) => assert.ok(id.has(o), k.nama + ": mapel tak dikenal " + o)));
+assert.deepStrictEqual(D.KELOMPOK.filter((k) => !k.opsi.length).map((k) => k.no), [32]);
+// Cuplikan yang dicek ke dokumen: Kedokteran, Hukum, Psikologi, Teknik
+const per = (n) => D.KELOMPOK[n - 1].opsi.join(",");
+assert.strictEqual(per(36), "biologi,kimia"); assert.strictEqual(per(46), "sosiologi,pancasila");
+assert.strictEqual(per(9), "sosiologi,mat"); assert.strictEqual(per(33), "fisika,kimia,mat-tl");
+
+// Validasi
+const v = M.validasi({ mat: "88,5", kimia: "", fisika: "101", biologi: "abc", ekonomi: " 90 " });
+assert.deepStrictEqual(v.nilai, { mat: 88.5, ekonomi: 90 });
+assert.deepStrictEqual(v.galat.sort(), ["biologi", "fisika"]);
+
+// Pencocokan
+const r = M.cocok({ biologi: 92, kimia: 86, mat: 80 }, D.KELOMPOK);
+const top = r.dinilai.map((k) => k.nama);
+assert.ok(r.dinilai.filter((k) => k.skor === 92).some((k) => k.nama === "Biologi"), "kelompok berbasis Biologi (92) di puncak");
+assert.strictEqual(r.dinilai[0].skor, 92); assert.ok(r.dinilai.every((k, i, a) => !i || a[i - 1].skor >= k.skor), "urut dari skor tertinggi");
+assert.strictEqual(r.dinilai[0].tingkat, "kuat");
+const med = r.dinilai.find((k) => k.no === 36);
+assert.strictEqual(med.skor, 89, "Kedokteran = rata-rata biologi dan kimia");
+assert.strictEqual(med.tingkat, "kompetitif");
+assert.strictEqual(r.dinilai.find((k) => k.no === 9).skor, 80, "Psikologi hanya memakai mat yang diisi");
+assert.ok(r.belum.some((k) => k.no === 17), "butuh Matematika Tingkat Lanjut yang belum diisi");
+assert.ok(!r.dinilai.some((k) => k.no === 17));
+assert.deepStrictEqual(r.khusus.map((k) => k.no), [32]);
+assert.strictEqual(r.dinilai.length + r.belum.length + r.khusus.length, 59, "semua kelompok terhitung sekali");
+assert.strictEqual(M.cocok({}, D.KELOMPOK).dinilai.length, 0, "tanpa nilai tidak ada yang dinilai");
+assert.strictEqual(M.tingkat(86.9), "perlu"); assert.strictEqual(M.tingkat(87), "kompetitif"); assert.strictEqual(M.tingkat(90), "kuat");
+console.log("mapel-logic: semua uji lolos");
