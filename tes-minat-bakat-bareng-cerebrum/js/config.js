@@ -15,9 +15,6 @@ window.CONFIG = {
   SITE_URL: "",
 
   /* Kalimat persetujuan yang wajib dicentang peserta */
-  /* Izin tambahan (opsional): guru BK sekolah peserta boleh melihat hasil tes dan strategi */
-  TEKS_IZIN_BK: "Izinkan guru BK di sekolahku melihat nama, hasil tes minat, dan strategi jurusanku untuk pendampingan. Nomor WhatsAppku tidak dibagikan. Boleh dikosongkan.",
-
   TEKS_PERSETUJUAN: "Saya setuju data saya (nama, nomor WhatsApp, asal sekolah) dan bukti syarat disimpan oleh Cerebrum untuk keperluan program ini. Jika saya berusia di bawah 18 tahun, saya sudah mendapat izin orang tua atau wali.",
 
   /* Syarat cadangan, HANYA dipakai di mode demo.

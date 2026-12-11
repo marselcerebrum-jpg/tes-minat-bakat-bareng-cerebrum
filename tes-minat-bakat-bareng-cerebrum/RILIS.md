@@ -12,16 +12,13 @@ Setiap PR bertumpu pada PR sebelumnya. Merge dari #1 ke #15, satu per satu. Sete
 2. Deploy, Manage deployments, ikon pensil, Version: New version, Deploy.
 3. URL web app tidak berubah. Kalau berubah, perbarui `API` di `js/config.js`.
 
-## 3. Kolom PIN BK di tab Sekolah
+## 3. Tab Sekolah
 
-1. Tambahkan kolom berjudul persis `PIN BK` (sekali).
-2. Isi PIN hanya untuk sekolah yang resmi bekerja sama. Sekolah tanpa PIN tidak bisa membuka `bk.html`.
-3. Contoh PIN acak 6 digit untuk satu sekolah, jalankan di terminal lalu salin hasilnya ke sel: `node -e "console.log(require('crypto').randomInt(100000,1000000))"`
-4. Beri PIN lewat jalur pribadi ke guru BK (bukan grup terbuka). Lima salah berturut-turut mengunci NPSN itu 15 menit.
+Tidak perlu. Tab Sekolah dan fitur guru BK dimatikan; asal sekolah diketik bebas oleh siswa.
 
 ## 4. Vercel
 
-Settings, General, Root Directory = `tes-minat-bakat-bareng-cerebrum`. Setelah merge ke `main`, cek deployment production berhasil, lalu buka `/jurusan.html`, `/bk.html`, `/orangtua.html`.
+Settings, General, Root Directory = `tes-minat-bakat-bareng-cerebrum`. Setelah merge ke `main`, cek deployment production berhasil, lalu buka `/jurusan.html`, `/orangtua.html`.
 
 ## 5. Tim mengecek pemetaan rumpun ke kelompok Kepmen
 
@@ -78,4 +75,3 @@ Pemetaan di `js/mapel-data.js` (`RUMPUN`) adalah perkiraan editorial, bukan dari
 ## Cek setelah rilis
 
 - Daftar lewat `index.html`, selesaikan tes, buka `strategi.html`, `jurusan.html`, `orangtua.html`.
-- Dengan sekolah uji yang punya PIN dan satu peserta yang mencentang izin, buka `bk.html`. Cabut izin lewat `izin.html` dan pastikan peserta hilang dari daftar guru.
