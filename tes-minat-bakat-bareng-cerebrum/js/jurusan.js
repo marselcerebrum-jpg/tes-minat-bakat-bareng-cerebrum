@@ -46,7 +46,7 @@
       const isi = x.skor != null ? `Nilai mapel pendukungnya ${String(x.skor).replace(".", ",")}: <b>${{ kuat: "Kuat", kompetitif: "Kompetitif", perlu: "Perlu dikuatkan" }[x.tingkat]}</b>.`
         : x.kelompok.some((k) => !k.opsi.length) ? "Mapel pendukungnya mengikuti program studi kependidikan yang kamu pilih, jadi tidak dinilai di sini."
         : x.kelompok.length ? `Isi nilai mapel ini untuk menilai: ${esc(x.perlu.join("; "))}.` : "Belum ada pemetaan ke kelompok Kepmen.";
-      return `<div class="gb"><b>${esc(x.label)}</b><p class="muted">Kelompok: ${esc(nm)}</p><p>${isi}</p></div>`;
+      return `<div class="gb"><b>${esc(x.label)}</b><p class="muted">Kelompok: ${esc(nm)}</p><p>${isi}</p><p><a href="${window.KETAT.tautan(Object.keys(window.RIASEC.rumpun).find((k) => window.RIASEC.rumpun[k].label === x.label), x.label)}">Lihat prodinya dan keketatannya</a></p></div>`;
     }).join("") : `<p class="muted">Belum ada hasil tes minat di perangkat ini. <a href="tes.html">Ikut tes minat</a> dulu, lalu kembali ke sini untuk melihat minat dan nilaimu berdampingan.</p>`;
     $("hasil").classList.remove("hidden");
     $("hasil").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });

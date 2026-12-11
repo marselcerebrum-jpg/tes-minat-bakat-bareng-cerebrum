@@ -3,7 +3,7 @@
   const D = window.KETAT_DATA, K = window.KETAT;
   const $ = (id) => document.getElementById(id);
   const UKURAN = 30;
-  let hasil = [], tampil = UKURAN;
+  let hasil = [], tampil = UKURAN, namaSaja = false;
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const num = (n) => n.toLocaleString("id-ID");
@@ -44,7 +44,7 @@
   }
 
   function cari() {
-    hasil = K.cari(D, { q: $("q").value, jenjang: $("jenjang").value, jenis: $("jenis").value }, $("urut").value);
+    hasil = K.cari(D, { q: $("q").value, jenjang: $("jenjang").value, jenis: $("jenis").value, namaSaja }, $("urut").value);
     tampil = UKURAN;
     gambar();
   }
@@ -59,9 +59,11 @@
   });
 
   let t;
-  $("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(cari, 150); });
+  $("q").addEventListener("input", () => { namaSaja = false; clearTimeout(t); t = setTimeout(cari, 150); });
   ["jenjang", "jenis", "urut"].forEach((id) => $(id).addEventListener("change", cari));
   $("lagi").addEventListener("click", () => { tampil += UKURAN; gambar(); });
+  const ps = new URLSearchParams(location.search), awal = ps.get("q");
+  if (awal) { $("q").value = awal.slice(0, 120); namaSaja = ps.get("p") === "1"; }
   $("yr").textContent = new Date().getFullYear();
   cari();
 })();

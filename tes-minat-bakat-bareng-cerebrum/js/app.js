@@ -542,6 +542,7 @@
           <p class="subhead">Paling diminati</p>
           <p class="subnote">5 prodi dengan peminat SNBP 2025 terbanyak di rumpun ini.</p>
           ${rowsTable(pop)}
+          <p class="subnote"><a href="${window.KETAT.tautan(r.id, r.label)}">Lihat semua prodi ${r.label} di semua PTN, lengkap dengan riwayat 2021 sampai 2025</a></p>
           ${alt.length ? `<p class="subhead">Peluang lebih besar</p><p class="subnote">Prodi dengan persentase diterima tertinggi di SNBP 2025 (minimal 20 peminat).</p>${rowsTable(alt)}` : ""}
         </details>
       </article>`;

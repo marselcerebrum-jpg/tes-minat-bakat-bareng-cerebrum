@@ -66,4 +66,20 @@ assert.deepStrictEqual(K.alternatif(D, Object.assign({}, kd, { kini: { pct: null
 assert.strictEqual(K.byKode(D, kd.kode).nama, kd.nama);
 assert.strictEqual(K.byKode(D, "xxx"), null);
 
+
+
+/* tautan rumpun: setiap rumpun hasil tes punya prodi, dan pencocokan hanya pada nama prodi */
+global.window = global; require("../js/riasec.js");
+const R = window.RIASEC.rumpun;
+for (const k of Object.keys(R)) {
+  const url = K.tautan(k, R[k].label);
+  assert(/^keketatan\.html\?p=1&q=/.test(url), k);
+  const q = decodeURIComponent(url.split("q=")[1]);
+  assert(K.cari(D, { q, namaSaja: true }, "nama").length > 0, "rumpun tanpa prodi: " + k);
+}
+const elektro = K.cari(D, { q: decodeURIComponent(K.tautan("elektro", "x").split("q=")[1]), namaSaja: true }, "nama");
+assert(elektro.every((x) => /ELEKTRO|TELEKOMUNIKASI/.test(x.nama)), "tidak ada prodi lain yang ikut");
+assert(K.cari(D, { q: "=kedokteran" }, "nama").every((x) => x.nama === "KEDOKTERAN"), "pencocokan persis");
+assert(K.cari(D, { q: "teknik elektro|ilmu hukum" }, "nama").length > K.cari(D, { q: "ilmu hukum" }, "nama").length, "alternatif |");
+
 console.log("test-keketatan: lolos");
