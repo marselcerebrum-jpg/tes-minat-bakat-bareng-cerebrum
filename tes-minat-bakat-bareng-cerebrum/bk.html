@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Ruang Guru BK | Cerebrum</title>
+  <meta name="description" content="Ringkasan hasil tes minat dan strategi jurusan siswa untuk guru BK, hanya untuk siswa yang memberi izin.">
+  <meta name="theme-color" content="#8A1C1C">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .bk h2 { font-size: 1.3rem; margin: 30px 0 8px; }
+    .bk .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .bk input[type=text], .bk input[type=password] { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+    .bk .hitung { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0 4px; }
+    .bk .hitung div b { display: block; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 2rem; font-variant-numeric: tabular-nums; color: var(--brand); }
+    .bk .hitung div span { color: var(--muted); font-size: .85rem; }
+    .bk .batang { display: grid; grid-template-columns: 8.5rem 1fr 2rem; gap: 10px; align-items: center; margin: 6px 0; font-size: .95rem; }
+    .bk .batang i { display: block; height: 12px; border-radius: 99px; background: var(--brand); min-width: 2px; }
+    .bk .batang .t { background: var(--line); border-radius: 99px; }
+    .bk .batang b { font-variant-numeric: tabular-nums; text-align: right; }
+    .bk ul.plain { margin: 8px 0 0; padding-left: 20px; }
+    .bk .scroll-x table { width: 100%; border-collapse: collapse; font-size: .92rem; min-width: 560px; }
+    .bk th, .bk td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .bk th { color: var(--muted); font-weight: 600; }
+    .bk td .kecil { color: var(--muted); font-size: .85rem; white-space: pre-line; }
+    .bk .catatan { background: var(--brand-soft); border-radius: 14px; padding: 14px 16px; margin-top: 16px; }
+    .bk .aksi { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  </style>
+</head>
+<body>
+<div class="wrap bk">
+  <header class="top">
+    <a class="brand" href="./" aria-label="Kembali ke Tes Minat &amp; Bakat">
+      <span class="logo-pill"><img src="assets/logo-cerebrum.png" alt="Cerebrum" width="153" height="25"></span>
+    </a>
+  </header>
+
+  <main>
+    <p class="kicker">Ruang guru BK</p>
+    <h1 style="font-size:clamp(1.8rem,4.5vw,2.6rem);margin:0 0 10px">Lihat siapa yang perlu didampingi lebih dulu.</h1>
+    <p class="muted narrow">Ringkasan tes minat dan strategi jurusan siswa di sekolah Anda. Hanya siswa yang memberi izin yang tampil. Nomor WhatsApp tidak pernah ditampilkan.</p>
+
+    <section id="v-masuk">
+      <form class="panel" id="f" novalidate style="margin-top:18px">
+        <div class="row">
+          <div class="field"><label class="f" for="npsn">NPSN sekolah</label><input type="text" id="npsn" inputmode="numeric" maxlength="8" autocomplete="off"></div>
+          <div class="field"><label class="f" for="pin">PIN guru BK</label><input type="password" id="pin" autocomplete="off"></div>
+        </div>
+        <p class="muted" style="margin:10px 0 14px">Belum punya PIN? Minta ke tim Cerebrum. PIN dibuat per sekolah.</p>
+        <p class="error hidden" id="err" role="alert"></p>
+        <button class="btn" type="submit" id="masuk">Buka data siswa</button>
+      </form>
+    </section>
+
+    <section id="v-data" class="hidden" aria-live="polite">
+      <h2 id="d-sekolah" style="margin-top:22px"></h2>
+      <div class="hitung" id="d-hitung"></div>
+      <p class="muted" id="d-izin"></p>
+
+      <h2>Perlu ditindaklanjuti</h2>
+      <div id="d-perhatian"></div>
+
+      <h2>Tipe minat dominan</h2>
+      <div id="d-sebaran"></div>
+      <div id="d-rumpun"></div>
+
+      <h2>Daftar siswa</h2>
+      <div class="scroll-x" id="d-daftar"></div>
+
+      <p class="muted" style="margin-top:18px">Penanda "perlu ditindaklanjuti" dibaca dari data yang disimpan siswa (tes belum dikerjakan, strategi belum disusun, posisi lemah, hanya satu pilihan). Ini panduan awal untuk mengobrol, bukan penilaian. Kecocokan pilihan dengan hasil tes belum dihitung otomatis.</p>
+      <div class="aksi"><button class="btn ghost" type="button" id="keluar">Keluar dan hapus data dari layar</button></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data hanya ditampilkan untuk siswa yang mencentang izin saat mendaftar. PIN tidak disimpan di perangkat ini.</p>
+    <p class="copy">© <span id="yr"></span> Cerebrum</p>
+  </footer>
+</div>
+<script src="js/config.js"></script>
+<script src="js/bk-logic.js"></script>
+<script src="js/bk.js"></script>
+</body>
+</html>
