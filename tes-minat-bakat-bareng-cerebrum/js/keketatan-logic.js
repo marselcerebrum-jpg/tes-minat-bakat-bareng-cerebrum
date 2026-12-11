@@ -46,6 +46,22 @@
     return `Relatif stabil: ${f(a.pct)}% (${a.t}) dan ${f(z.pct)}% (${z.t}).`;
   };
 
+  K.byKode = function (D, kode) {
+    const r = D.prodi.find((x) => x[0] === kode);
+    return r ? K.baris(r, D) : null;
+  };
+
+  /* Alternatif: prodi dengan nama dan jenjang sama di PTN lain yang persen diterimanya minimal 1,5 kali lipat
+     (selisih tipis tidak dianggap alternatif), minimal 20 peminat agar angkanya tidak menyesatkan. Nama sama berarti mapel pendukung SNBP sama. */
+  K.alternatif = function (D, b, n) {
+    if (b.kini.pct === null) return [];
+    return D.prodi.filter((r) => r[1] === b.nama && r[0] !== b.kode && D.jenjang[r[3]] === b.jenjang)
+      .map((r) => K.baris(r, D))
+      .filter((x) => x.kini.pct !== null && x.kini.peminat >= 20 && x.kini.pct >= b.kini.pct * 1.5)
+      .sort((a, c) => a.kini.pct - c.kini.pct)
+      .slice(0, n || 5);
+  };
+
   /* Masukkan prodi ke state Strategi (localStorage tmb_strategi), jalur SNBP, maksimal 2 pilihan.
      Kolom: nama, k (% diterima tahun terakhir), ini (kuota tahun ini), lalu (daya tampung tahun lalu). */
   K.keStrategi = function (st, b) {

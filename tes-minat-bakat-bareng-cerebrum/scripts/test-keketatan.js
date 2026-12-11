@@ -54,4 +54,16 @@ assert(!K.keStrategi(r.st, itb).ok && /penuh/.test(K.keStrategi(r.st, itb).pesan
 const lama = { jalur: "SNBT", pil: { snbp: [{ nama: "", k: "" }], snbt: [{ nama: "X" }] }, skor: "600" };
 r = K.keStrategi(lama, ugm); assert(r.ok && r.st.jalur === "SNBP" && r.st.skor === "600" && r.st.pil.snbp.length === 1 && r.st.pil.snbt[0].nama === "X");
 
+
+
+/* alternatif: nama+jenjang sama, PTN lain, lebih longgar, urut dari yang paling mendekati */
+const kd = K.cari(D, { q: "kedokteran gadjah mada" }, "nama")[0];
+const alt = K.alternatif(D, kd, 5);
+assert(alt.length > 0 && alt.length <= 5);
+assert(alt.every((x) => x.nama === kd.nama && x.jenjang === kd.jenjang && x.kode !== kd.kode && x.kini.pct >= kd.kini.pct * 1.5 && x.kini.peminat >= 20));
+for (let i = 1; i < alt.length; i++) assert(alt[i - 1].kini.pct <= alt[i].kini.pct, "urut naik");
+assert.deepStrictEqual(K.alternatif(D, Object.assign({}, kd, { kini: { pct: null } })), []);
+assert.strictEqual(K.byKode(D, kd.kode).nama, kd.nama);
+assert.strictEqual(K.byKode(D, "xxx"), null);
+
 console.log("test-keketatan: lolos");

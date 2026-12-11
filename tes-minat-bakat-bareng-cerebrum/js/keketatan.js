@@ -10,6 +10,15 @@
   const persen = (p) => (p === null ? "-" : p.toLocaleString("id-ID", { maximumFractionDigits: 2 }) + "%");
   const kelas = (p) => (p === null ? "" : p <= 5 ? "k-high" : p <= 10 ? "k-mid" : "k-low");
 
+  function alternatif(b) {
+    const alt = K.alternatif(D, b, 5);
+    const isi = alt.length
+      ? `<ul class="alt">${alt.map((x) => `<li><span>${esc(x.ptn)}</span> <span class="${kelas(x.kini.pct)}">${persen(x.kini.pct)} diterima (${K.pita(x.kini.pct)})</span>, kuota ${D.tahunKuota}: ${num(x.kuota)} <button class="btn ghost" type="button" data-pilih="${esc(x.kode)}">Pilih</button></li>`).join("")}</ul>`
+      : `<p style="margin:8px 0 0">Tidak ada prodi yang sama di PTN lain dengan peluang diterima minimal 1,5 kali lipat (dengan minimal 20 peminat).</p>`;
+    return `<details><summary>Prodi sama di PTN lain dengan peluang lebih besar</summary>
+        <p style="margin:8px 0 0">Peluang diterimanya minimal 1,5 kali lipat. Nama prodi sama berarti mata pelajaran pendukung SNBP-nya juga sama.</p>${isi}</details>`;
+  }
+
   function kartu(b) {
     const k = b.kini;
     const baris = b.tahun.map((x) => (x.peminat || x.dt ? `<tr><td>${x.t}</td><td>${num(x.peminat)}</td><td>${num(x.dt)}</td><td>${persen(x.pct)}</td></tr>` : `<tr><td>${x.t}</td><td colspan="3">Belum ada data (prodi baru)</td></tr>`)).join("");
@@ -19,6 +28,7 @@
       <p class="angka"><span class="${kelas(k.pct)}">${persen(k.pct)} diterima (${K.pita(k.pct)})</span> pada ${k.t}</p>
       <p class="angka">Peminat ${k.t}: ${num(k.peminat)}. Daya tampung ${k.t}: ${num(k.dt)}. Kuota ${D.tahunKuota}: ${num(b.kuota)}.</p>
       <button class="btn ghost" type="button" data-pilih="${esc(b.kode)}" style="margin-top:10px">Pilih untuk strategi SNBP</button>
+      ${alternatif(b)}
       <details><summary>Riwayat 2021 sampai 2025</summary>
         <p style="margin:8px 0 0">${esc(K.tren(b))}</p>
         <div class="scroll-x"><table><thead><tr><th scope="col">Tahun</th><th scope="col">Peminat</th><th scope="col">Kuota</th><th scope="col">Diterima</th></tr></thead><tbody>${baris}</tbody></table></div>
@@ -41,7 +51,7 @@
 
   $("hasil").addEventListener("click", (e) => {
     const kode = e.target.dataset.pilih; if (!kode) return;
-    const b = hasil.find((x) => x.kode === kode);
+    const b = hasil.find((x) => x.kode === kode) || K.byKode(D, kode);
     let st = null; try { st = JSON.parse(localStorage.getItem("tmb_strategi")); } catch (x) {}
     const r = K.keStrategi(st, b);
     if (r.ok) { try { localStorage.setItem("tmb_strategi", JSON.stringify(r.st)); } catch (x) { r.ok = false; r.pesan = "Penyimpanan di perangkat ini ditolak browser, jadi pilihan belum tersimpan."; } }
