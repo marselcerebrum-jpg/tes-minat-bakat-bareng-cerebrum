@@ -7,6 +7,9 @@
   <meta name="description" content="Cek posisimu di SNBP dan susun urutan pilihan jurusan SNBT berdasarkan skor tryout dan keketatan.">
   <meta name="theme-color" content="#8A1C1C">
   <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <style>
     .sg h2 { font-size: 1.3rem; margin: 28px 0 8px; }
@@ -72,13 +75,13 @@
         <p class="error hidden" id="e-snbp" role="alert"></p>
         <button class="btn" type="submit">Lihat posisiku</button>
       </form>
-      <div id="o-snbp"></div>
+      <div id="o-snbp" aria-live="polite"></div>
 
       <h2>2. Susun pilihan SNBP (maksimal 2)</h2>
       <p class="muted narrow">Buka snpmb.id → SNBP → daftar PTN → pilih PTN → <em>Lihat Prodi</em> → klik nama jurusan untuk melihat keketatan (persen diterima). Persentase kecil = ketat. Boleh hanya 1 pilihan. Yang lolos SNBP wajib mengambil dan <strong>diblokir dari SNBT sampai 3 tahun</strong>, jadi pilih yang benar-benar siap kamu ambil.</p>
       <div id="pil-snbp"></div>
       <div class="aksi"><button class="btn ghost" type="button" id="tambah-snbp">+ Tambah pilihan 2</button></div>
-      <div id="o-urut-snbp"></div>
+      <div id="o-urut-snbp" aria-live="polite"></div>
     </section>
 
     <!-- SNBT -->
@@ -90,13 +93,13 @@
         <p class="error hidden" id="e-snbt" role="alert"></p>
         <button class="btn" type="submit">Hitung zonaku</button>
       </form>
-      <div id="o-zona"></div>
+      <div id="o-zona" aria-live="polite"></div>
 
       <h2>2. Susun pilihan SNBT (maksimal 4)</h2>
       <p class="muted narrow">Cek keketatan di snpmb.id → UTBK-SNBT → daftar PTN → <em>Lihat Prodi</em>. Pilihan 1 = jurusan impian, pilihan berikutnya sebaiknya makin longgar. 4 pilihan bukan kewajiban.</p>
       <div id="pil-snbt"></div>
       <div class="aksi"><button class="btn ghost" type="button" id="tambah-snbt">+ Tambah pilihan</button></div>
-      <div id="o-urut-snbt"></div>
+      <div id="o-urut-snbt" aria-live="polite"></div>
     </section>
 
     <div class="aksi hidden" id="aksi-akhir">

@@ -100,7 +100,7 @@
     if (e.target.checked) st.selesai[k] = true; else delete st.selesai[k];
     simpan(); progres();
   });
-  $("f").addEventListener("submit", (e) => { e.preventDefault(); buat(); $("hasil").scrollIntoView({ behavior: "smooth" }); });
+  $("f").addEventListener("submit", (e) => { e.preventDefault(); buat(); $("hasil").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
   $("susun-ulang").addEventListener("click", () => { buat(); });
 
   if (st.ujian && st.ujian > lokal()) buat();
