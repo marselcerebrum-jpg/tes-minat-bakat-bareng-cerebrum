@@ -7,9 +7,9 @@
   const pct = (n) => String(Math.round(n * 100) / 100).replace(".", ",");
   const ms = (s) => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); };
 
-  /* in: { hasil, strategi, belajar, planner, tipe:{R:{id}}, subtes:[{id,nama}], hariIni:"YYYY-MM-DD" } */
+  /* in: { hasil, strategi, belajar, planner, mapel:[{nama,skor}] (kelompok jurusan terkuat dari nilai rapor, boleh kosong), tipe:{R:{id}}, subtes:[{id,nama}], hariIni:"YYYY-MM-DD" } */
   O.ringkas = function (in_) {
-    const { hasil, strategi, belajar, planner, tipe = {}, subtes = [], hariIni } = in_;
+    const { hasil, strategi, belajar, planner, mapel = [], tipe = {}, subtes = [], hariIni } = in_;
     const bagian = [];
 
     const minat = [];
@@ -18,6 +18,10 @@
       if ((hasil.atas || []).length) minat.push(`Rumpun jurusan yang paling cocok: ${hasil.atas.join(", ")}.`);
     } else minat.push("Belum mengerjakan tes minat.");
     bagian.push({ judul: "Minat", baris: minat });
+
+    bagian.push({ judul: "Nilai rapor", baris: mapel.length
+      ? [`Kelompok jurusan yang mapel pendukungnya paling kuat: ${mapel.map((m) => `${m.nama} (${pct(m.skor)})`).join(", ")}.`, "Ini rata-rata nilai yang diisi sendiri, bukan nilai seleksi resmi."]
+      : ["Belum mengisi nilai rapor per mapel."] });
 
     const rencana = [];
     const j = strategi && strategi.jalur, pil = j && strategi.pil && strategi.pil[j] ? strategi.pil[j].filter((x) => x.nama) : [];
